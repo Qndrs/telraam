@@ -1,0 +1,51 @@
+name: PHP tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Lint tracked PHP and test files
+        run: git ls-files -z '*.php' | xargs -0 -n1 php -l
+      - name: Regression tests
+        run: php tests/run.php
+  database:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: wordpress
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli
+          coverage: none
+      - name: Install disposable WordPress
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /tmp/wp-cli.phar
+          php /tmp/wp-cli.phar core download --path=/tmp/telraam-wordpress --version=6.5
+          php /tmp/wp-cli.phar config create --path=/tmp/telraam-wordpress --dbname=wordpress --dbuser=root --dbpass='' --dbhost=127.0.0.1:3306
+          php /tmp/wp-cli.phar core install --path=/tmp/telraam-wordpress --url=http://localhost --title=Tests --admin_user=test --admin_password=local-test-only --admin_email=test@example.org --skip-email
+      - name: Test database lease across connections
+        env:
+          WP_LOAD_PATH: /tmp/telraam-wordpress/wp-load.php
+        run: php tests/integration.php

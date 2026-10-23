@@ -4,3 +4,7 @@ PROJECT_STATE.md export-ignore
 qndrs-traffic-display-for-telraam-*.zip export-ignore
 *.zip export-ignore
 pub/ export-ignore
+
+.github/ export-ignore
+tests/ export-ignore
+TESTING.md export-ignore

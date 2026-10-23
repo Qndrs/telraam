@@ -14,7 +14,7 @@ Display Telraam traffic statistics on your WordPress website using a shortcode.
 
 Qndrs Traffic Display for Telraam displays traffic statistics from the Telraam API on a WordPress website.
 
-The plugin currently provides a shortcode for showing traffic totals for a Telraam segment. It uses the WordPress HTTP API for requests and WordPress transients for caching, so Telraam API limits are respected.
+The plugin currently provides a shortcode for showing traffic totals for a Telraam segment. It uses the WordPress HTTP API for requests and WordPress transients for caching, to reduce Telraam API requests.
 
 Frontend output uses semantic HTML with labelled sections, summary data, accessible table captions, and a neutral responsive base style.
 
@@ -49,6 +49,10 @@ The settings page includes an API connection test. The test uses the saved token
 The saved API token can be cleared from the settings page without entering a replacement token.
 
 The settings page uses a compact card layout with token and cache actions next to the related fields.
+
+Clear cache invalidates all cached traffic reports, including shortcode-specific segments and periods. Clearing the saved API token also invalidates all reports. Invalidated transients expire after their original cache duration.
+
+Live API calls are coordinated across concurrent visitors on the same WordPress site. If another request is in progress or cooling down, a shortcode without cached data shows a temporary busy message. Calls from other sites or applications using the same API token are outside this protection.
 
 ### External services
 

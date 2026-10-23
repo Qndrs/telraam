@@ -373,7 +373,7 @@ De plugin moet in documentatie vermelden:
 - Shortcode-output handelt enkelvoud/meervoud af: bij `days="1"` toont de tekst "laatste dag".
 - Admin settings page heeft nu een expliciete actie om het opgeslagen API-token te wissen zonder een dummywaarde te hoeven invullen.
 - Admin settings page is visueel opgeschoond: API-testen en API-token wissen staan bij het API-token veld; cache wissen staat bij het cacheduur veld; layout is compacter en horizontaler.
-- API-token wissen moet een expliciete clear-route gebruiken, zodat de settings sanitizer het oude token niet behoudt; tegelijk wordt segment-cache voor alle ondersteunde periodes gewist.
+- API-token wissen moet een expliciete clear-route gebruiken, zodat de settings sanitizer het oude token niet behoudt; tegelijk worden alle rapportcaches ongeldig gemaakt, inclusief afwijkende shortcode-segmenten.
 - Frontend-layout prioriteert nu inhoudelijk: verkeerstellingen zijn primair; uptime is een kleine datakwaliteitsindicatie, geen gelijkwaardige hoofdstatistiek.
 - Grote uur-tabel voorlopig niet pagineren. De table view ondersteunt nu een `rows` attribuut (`rows="24"` standaard, `rows="all"` voor alles) en volledige uurdata blijft een detailweergave.
 - Frontend-output moet netjes renderen zonder template-inspringing in de HTML-output; timestamps moeten als leesbare lokale datum/tijd met machineleesbaar `<time datetime="">` worden getoond.
@@ -381,7 +381,7 @@ De plugin moet in documentatie vermelden:
 - Frontend summary cards moeten container-responsief blijven, zodat shortcodes ook in sidebars bruikbaar blijven.
 - Brede tegels moeten weer over de volledige beschikbare breedte vullen; smalle containers gebruiken expliciete container-breakpoints naar 3, 2 en 1 kolom.
 - Frontend labels moeten kort genoeg blijven voor sidebarplaatsing; huidige korte labels: "Telraam" en "Uptime".
-- Telraam API rate limiting moet rekening houden met meerdere shortcodes op één koude-cache pagina; live API-calls worden binnen één PHP request gespreid en 429 krijgt één retry.
+- Telraam API rate limiting houdt rekening met meerdere shortcodes op een koude-cachepagina: live calls worden binnen een PHP-request gespreid en tussen bezoekers gecoördineerd via een databaselease met cooldown; HTTP 429 krijgt maximaal één retry.
 - Telraam S2 nachtverkeer moet als aparte categorie worden getoond; niet optellen bij auto's of zwaar verkeer.
 - Later verkeer en nachtverkeer relateren aan zonsopkomst, zonsondergang en seizoen voor trends en infographics.
 - Shortcode ondersteunt een `title` attribuut; met `title=""` wordt de plugin-heading visueel verborgen wanneer de site-eigenaar zelf een titel in de editor plaatst.

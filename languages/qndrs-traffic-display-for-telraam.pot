@@ -207,3 +207,6 @@ msgstr ""
 
 msgid "The Telraam API token has been cleared."
 msgstr ""
+
+msgid "The Telraam API is busy. Please try again shortly."
+msgstr ""

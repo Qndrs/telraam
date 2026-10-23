@@ -1,6 +1,6 @@
 # Qndrs Traffic Display for Telraam - Projectstate
 
-Laatste update: 2026-08-26
+Laatste update: 2026-10-23
 
 ## Korte status
 
@@ -9,6 +9,15 @@ Laatste update: 2026-08-26
 De plugin toont Telraam verkeersstatistieken via shortcode, gebruikt de WordPress HTTP API voor Telraam API-calls, cached responses met transients, heeft een compacte adminpagina en is internationaliseerbaar opgezet voor WordPress.org language packs.
 
 De GitHub-repository `Qndrs/telraam` is publiek; de release op WordPress.org en de Nederlandse vertaling zijn eveneens publiek beschikbaar.
+
+## Lokale verbeteringen na release 0.3.5
+
+- De reviewpunten zijn lokaal verwerkt; versie `0.3.5` blijft de laatst gepubliceerde release. Deze codewijzigingen zijn nog niet gepubliceerd of gedeployed.
+- `Clear cache` en API-token wissen invalideren alle segment-/periodecombinaties via een cachegeneratie. Oude transients vervallen op hun bestaande TTL; een lopend API-request kan de nieuwe generatie niet opnieuw vullen met oude data.
+- Een sitebrede databaselease voorkomt gelijktijdige live API-calls en bewaart na afloop 1,1 seconde cooldown. Een onderbroken proces blokkeert maximaal 60 seconden; koude-cachebezoekers krijgen bij concurrentie een tijdelijke melding. Andere sites/apps met hetzelfde token vallen buiten deze coördinatie.
+- Gerichte regressietests zonder dependencies en een database-integratietest staan in `tests/`; uitvoering en grenzen staan in `TESTING.md`. CI-configuratie draait regressies op PHP 8.3/8.4 en databasecontroles op WordPress 6.5/MySQL 8.0.
+- Lokaal geverifieerd: 20 regressietests en syntaxcontroles van alle 15 bijgehouden PHP-bestanden plus de drie testbestanden geslaagd met PHP 8.4.22. De database-integratietest, GitHub Actions en Plugin Check zijn voor deze wijzigingen nog niet uitgevoerd; lokale Docker-toegang is niet beschikbaar.
+- Eerstvolgende stap: laat CI inclusief database-integratie draaien en controleer de gewijzigde plugin met Plugin Check en een handmatige smoke-test op de WordPress-testsite vóór een nieuwe release.
 
 ## Repo
 
@@ -35,7 +44,7 @@ De GitHub-repository `Qndrs/telraam` is publiek; de release op WordPress.org en 
 - Licentie: GPL-2.0-or-later
 - Minimum PHP: 8.3
 - Requires at least: WordPress 6.5
-- Tested up to: WordPress 7.0
+- Tested up to: WordPress 7.1
 
 ## MVP-functionaliteit
 
@@ -45,11 +54,11 @@ Aanwezig en getest:
 - API-token opslaan zonder tokenwaarde opnieuw te tonen.
 - API-tokenstatus zichtbaar.
 - API-token wissen zonder dummywaarde.
-- API-token wissen leegt ook relevante segment-cache.
+- API-token wissen maakt alle rapportcaches ongeldig, ook voor afwijkende shortcode-segmenten.
 - Standaard segment-ID, standaard periode en cacheduur instelbaar.
 - API-verbinding testen vanuit admin.
 - Telraam API-client via `wp_remote_post()`.
-- Telraam API rate-limit bescherming: live API-calls binnen één PHP request worden gespreid; HTTP 429 krijgt één retry.
+- Telraam API rate-limit bescherming: live calls worden binnen een PHP-request gespreid en tussen bezoekers gecoördineerd via een atomische databaselease met cooldown; HTTP 429 krijgt maximaal één retry.
 - Transient caching per segment/periode.
 - Shortcode `[qndrs_telraam_segment]`.
 - Shortcode-attributen:
@@ -112,7 +121,7 @@ Belangrijk diagnosepunt uit test:
 
 - Lokale distributie-ZIP's staan buiten de repo in `D:\_qndrs\Telraam-plugin\pub`
 - De gecorrigeerde review-ZIP staat voor upload zonder versienummer als `D:\_qndrs\Telraam-plugin\pub\qndrs-traffic-display-for-telraam.zip`; een identieke lokale reserve staat als `qndrs-traffic-display-for-telraam-0.3.4.zip` (SHA-256 `7a7f1051b62fa0339d04237f8f41a825595900c64097118807684d2e4527936d`).
-- De lokale testkandidaat voor metadata-patchrelease `0.3.5` staat als `D:\_qndrs\Telraam-plugin\pub\qndrs-traffic-display-for-telraam-0.3.5-rc.zip` (20 bestanden, één correcte pluginroot, slash-genormaliseerde ZIP-paden, SHA-256 `951ad9afa196ac1027acf6c9d2475258ff3da2516d463e6ba490d6a07b67b5f4`). Deze kandidaat is op de WordPress 7.1-testsite door Plugin Check gecontroleerd zonder fouten en is nog niet gepubliceerd.
+- De lokale testkandidaat voor metadata-patchrelease `0.3.5` staat als `D:\_qndrs\Telraam-plugin\pub\qndrs-traffic-display-for-telraam-0.3.5-rc.zip` (20 bestanden, één correcte pluginroot, slash-genormaliseerde ZIP-paden, SHA-256 `951ad9afa196ac1027acf6c9d2475258ff3da2516d463e6ba490d6a07b67b5f4`). Deze kandidaat is op de WordPress 7.1-testsite door Plugin Check gecontroleerd zonder fouten en is daarna als versie `0.3.5` gepubliceerd.
 - De publieke WordPress.org-ZIP voor `0.3.5` bevat exact dezelfde 20 bestanden als SVN-tag `0.3.5`, zonder uitgesloten projectdocs, gitdata of onbekende API-mappen en zonder hashverschillen per bestand. Publieke ZIP-SHA-256: `e2da975386d37651487d1e6f3e06d18b9a6f72e16becb03dce51b63938128111`.
 - ZIP-mapstructuur: `qndrs-traffic-display-for-telraam/`
 - ZIP bevat het hoofdpluginbestand.

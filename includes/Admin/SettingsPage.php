@@ -318,7 +318,7 @@ final class SettingsPage
         $options['_clear_api_token'] = true;
 
         update_option(self::OPTION_NAME, $options);
-        TrafficReportRepository::delete_segment_cache($options['default_segment_id']);
+        TrafficReportRepository::delete_all_cache();
 
         wp_safe_redirect(
             add_query_arg(
@@ -407,7 +407,7 @@ final class SettingsPage
     }
 
     /**
-     * Clear cached traffic data for the current default segment and period.
+     * Invalidate cached traffic data for every segment and period.
      */
     public static function handle_clear_cache(): void
     {
@@ -417,12 +417,7 @@ final class SettingsPage
 
         check_admin_referer('qndrs_telraam_inzicht_clear_cache');
 
-        $options = self::get_options();
-
-        TrafficReportRepository::delete_cache(
-            $options['default_segment_id'],
-            $options['default_days']
-        );
+        TrafficReportRepository::delete_all_cache();
 
         wp_safe_redirect(
             add_query_arg(

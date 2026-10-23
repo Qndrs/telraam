@@ -20,6 +20,8 @@ final class TrafficReportRepository
 {
     private const CACHE_KEY_PREFIX = 'qndrs_telraam_inzicht_traffic_';
 
+    private const CACHE_GENERATION_OPTION = 'qndrs_telraam_inzicht_cache_generation';
+
     private Client $client;
     private int $cache_duration_minutes;
 
@@ -45,6 +47,8 @@ final class TrafficReportRepository
     {
         $segment_id = preg_replace('/[^0-9]/', '', $segment_id) ?? '';
         $days = max(1, min(90, $days));
+        // Capture the generation before fetching: an in-flight response must not
+        // repopulate the active cache after an administrator clears it.
         $cache_key = self::build_cache_key($segment_id, $days);
 
         if (! $force_refresh) {
@@ -96,6 +100,15 @@ final class TrafficReportRepository
     }
 
     /**
+     * Invalidate every segment and period, including shortcode overrides.
+     * Old transients expire normally, also when using a persistent object cache.
+     */
+    public static function delete_all_cache(): void
+    {
+        update_option(self::CACHE_GENERATION_OPTION, wp_generate_uuid4(), false);
+    }
+
+    /**
      * Build a stable transient key.
      *
      * WordPress transient names are limited in length, so use a short hash for
@@ -109,6 +122,7 @@ final class TrafficReportRepository
         return self::CACHE_KEY_PREFIX . md5(
             wp_json_encode(
                 [
+                    'generation' => (string) get_option(self::CACHE_GENERATION_OPTION, '1'),
                     'segment_id' => $segment_id,
                     'days' => $days,
                     'level' => 'segments',
