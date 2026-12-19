@@ -2,17 +2,26 @@
 
 Laatste update: 2026-12-19
 
-## Werkversie 0.4.1
+## Release 0.4.1 op 19 december 2026
+
+- De goedgekeurde [broncommit `9b06e01`](https://github.com/Qndrs/telraam/commit/9b06e0193b64343b825bb2657b61f34b34a5b395) bevat de overstap naar Telraam API v2 en vijf kopieerbare shortcodevoorbeelden.
+- WordPress.org SVN bevat [trunk in r3878827](https://plugins.trac.wordpress.org/changeset/3878827/) en [tag 0.4.1 in r3878830](https://plugins.trac.wordpress.org/changeset/3878830/). De tag is rechtstreeks uit die trunk-revisie gekopieerd. Er is geen tussentag voor 0.4.0.
+- De geteste installatie-zip heeft SHA-256 `9bd50d604c108263a5392cb9bdd26c521a213c5610fda55d8a09d55791663c32`. Alle 22 bestanden uit de zip, Git, trunk en een verse export van de SVN-tag komen volgens SHA-256 overeen.
+- De [pluginpagina](https://wordpress.org/plugins/qndrs-traffic-display-for-telraam/) en de WordPress.org-API tonen versie 0.4.1, de nieuwe changelog en compatibiliteit tot WordPress 7.2. De [publieke zip](https://downloads.wordpress.org/plugin/qndrs-traffic-display-for-telraam.0.4.1.zip) heeft SHA-256 `e7fdd0e69c625da78a28be04d5a43c84b595d19798477fdb5b77dc218f2378f5`. Na uitpakken zijn alle 22 paden en SHA-256-waarden gelijk aan de goedgekeurde versie.
+- [GitHub Actions](https://github.com/Qndrs/telraam/actions/runs/50494610232) slaagde met PHP 8.3 en 8.4 en de MySQL-integratietest. Bij de releasecontrole slaagden alle 29 regressietests, de PHP-syntaxcontrole en de JavaScript-syntaxcontrole.
+- Op WordPress 7.2 werkten alle vijf kopieerknoppen en de v2-verbinding. De rechtstreekse upgrade van 0.3.5 naar 0.4.1 behield alle vier testinstellingen. Plugin Check gaf geen fouten en zes bekende waarschuwingen voor drie databasebewerkingen in `Client.php`.
+
+### Voorbeelden en Nederlandse vertaling
 
 - De instellingenpagina bevat vijf kopieerbare shortcodevoorbeelden. Het vaste ID komt uit het opgeslagen standaardsegment. De vier overige voorbeelden volgen latere wijzigingen van het standaardsegment.
 - De voorbeelden staan buiten het formulier en vragen geen data op. Zonder klembordtoegang selecteert de knop de code voor handmatig kopiëren. Ook zonder JavaScript blijft de code leesbaar.
 - De Nederlandse testvertaling staat in `translations/qndrs-traffic-display-for-telraam-nl_NL.po`. Alle 77 teksten uit het nieuwe sjabloon zijn vertaald. De bron is gebaseerd op het Nederlandse taalpakket van 0.3.5. Er zijn 17 nieuwe en 24 herziene vertalingen.
-- De installatie-zip bevat 22 bestanden, inclusief het bijgewerkte POT-sjabloon. De Nederlandse PO en MO worden apart getest via de aangepaste locatie van Loco Translate. Publicatie op WordPress.org en verwerking in het officiële taalpakket blijven afzonderlijke stappen.
-- Lokaal slagen 29 regressietests. Alle voorbeelden zijn gekopieerd uit de HTML en met de Nederlandse vertaling uitgevoerd op WordPress 7.1 en 7.2 met gesimuleerde Telraam-antwoorden. Plugin Check op 7.2 geeft dezelfde zes waarschuwingen als bij 0.4.0 en geen fouten.
+- De distributie bevat het POT-sjabloon. De Nederlandse PO en MO zijn afzonderlijk getest. Op WordPress 7.1 en 7.2 werkten alle vijf voorbeelden met Nederlandse vertaling en gesimuleerde API-antwoorden.
+- Bij publicatie leverde de [vertaal-API](https://api.wordpress.org/translations/plugins/1.0/?slug=qndrs-traffic-display-for-telraam&version=0.4.1) voor Nederlands nog het pakket van 0.3.5. Controleer als volgende stap de [Nederlandse vertalingen](https://translate.wordpress.org/locale/nl/default/wp-plugins/qndrs-traffic-display-for-telraam/) en het officiële taalpakket voor 0.4.1.
 
 ## Basisversie 0.4.0
 
-De migratie naar de publieke Telraam API v2 staat op `feature/telraam-api-v2`. WordPress.org biedt nog 0.3.5 aan. Houd de release en de merge naar `main` apart van de praktijktest.
+De overstap naar de publieke Telraam API v2 is getest als 0.4.0 en opgenomen in 0.4.1.
 
 - Het endpoint is `POST /v2/reports/traffic`. Het bestaande token, de instellingen, de shortcode en de maximale rapportduur van 90 dagen blijven gelijk. Telraam beëindigt v1 op 1 juni 2027.
 - Per verzoek geldt een maximum van 14 dagen. Eén rapport gebruikt maximaal zeven aansluitende UTC-intervallen, exclusief eventuele herhalingen bij HTTP 429. Alleen een volledig gevalideerd rapport gaat naar de nieuwe cache. De oude transients verlopen vanzelf.
@@ -28,7 +37,7 @@ De migratie naar de publieke Telraam API v2 staat op `feature/telraam-api-v2`. W
 - De live rapporten van 15, 60 en 90 dagen hadden respectievelijk 359, 1.437 en 2.157 unieke uren. Voor alle drie kwamen de vijf totalen overeen met de som van de weergegeven uurregels. Alle gedeelde uurregels van de kortere rapporten kwamen overeen met het rapport van 90 dagen.
 - Er waren geen onderbrekingen op de zes overgangen tussen de zeven deelverzoeken van het langste rapport. Twee uren ontbraken binnen de reeks, op 24 oktober 2026 om 23.00 UTC en 25 oktober 2026 om 01.00 UTC. Deze ontbraken ook in het rapport van 60 dagen met andere grenzen. De oorzaak is niet vastgesteld. De plugin vult ontbrekende uren niet met nullen.
 - Plugin Check op de testsite bevestigde de zes bovenstaande waarschuwingen en gaf geen fouten. De nieuwe beheerstrings van 0.4.0 zijn opgenomen in de Nederlandse testvertaling van 0.4.1.
-- Geen merge naar `main` en geen publicatie op WordPress.org. Publicatie volgt alleen na afzonderlijk besluit.
+- Versie 0.4.0 was een tussenversie voor de praktijktest.
 
 ## Verbeteringen uit de basiscommit na 0.3.5
 
@@ -40,15 +49,12 @@ De migratie naar de publieke Telraam API v2 staat op `feature/telraam-api-v2`. W
 
 - Lokale repo: `D:\_qndrs\Telraam-plugin\telraam`
 - Remote: `https://github.com/Qndrs/telraam.git`
-- Werkbranch: `feature/telraam-api-v2` vanaf `94c71e2` op `main`
-- Releasebron: `c5fc0d283f402ac06d1ebfe3f5e033a36e683288 Release version 0.3.5`; Git-tag `v0.3.5`
-- Huidige werkversie: `0.4.1` (testversie)
+- Releasebron voor `0.4.1` is `9b06e0193b64343b825bb2657b61f34b34a5b395` uit `feature/telraam-api-v2`. Git-tag [`v0.4.1`](https://github.com/Qndrs/telraam/tree/v0.4.1) wijst naar deze commit. De publicatiestatus staat in een afzonderlijke documentatiecommit op `main`.
 - De werkboom bevat twee ongetrackte mappen: `includes/Api/smb/` en `includes/Api/streams/`. Deze zijn lokaal aangemaakt op 27 juli 2026, na de release-ZIP van 25 juli 2026, en zitten niet in die ZIP. Herkomst en beoogd gebruik zijn niet vastgesteld; niet committen, verwijderen of in een nieuwe distributie opnemen voordat dit is beoordeeld.
 - Tijdens de preflight voor `0.3.5` bleken oude PSR-log-testbestanden en Bootstrap-assets per ongeluk onder `.git/refs/Test` en `.git/objects/80` te staan. De vijf vervuilde bronpaden zijn zonder verwijdering verplaatst naar `D:\_qndrs\Telraam-plugin\git-recovery-quarantine-20260826`; daarna is `git fsck --full --no-reflogs` zonder fouten afgerond en werkt Git-refverwerking weer normaal.
 
 ## Projectadministratie
 
-- De centrale projectvermelding in `%ROBERT_AI_HOME%\PROJECTS.md` is op 26 augustus 2026 bijgewerkt met release `0.3.5`, WordPress 7.1-compatibiliteit en de resterende languagepack-/vertaalactie.
 - Deze `PROJECT_STATE.md` blijft de lokale bron voor gedetailleerde status; de centrale projectindex bevat alleen de compacte status, focus en eerstvolgende stap.
 
 ## Plugin-identiteit
@@ -147,7 +153,7 @@ Belangrijk diagnosepunt uit test:
 - `.gitignore` houdt lokale ZIP-bestanden en een eventuele `pub/` map buiten git.
 - `.gitattributes` sluit `PROJECT_PLAN.md`, `PROJECT_STATE.md`, `.gitattributes` en lokale release-zips uit bij `git archive`.
 
-De nieuwe gewenste permalink voor reply aan WordPress.org is `qndrs-traffic-display-for-telraam`.
+De permalink op WordPress.org is `qndrs-traffic-display-for-telraam`.
 
 ## WordPress.org-publicatie
 
@@ -181,18 +187,16 @@ Publicatie-readiness:
 - `readme.txt` bevat nu een expliciete `External services`-sectie voor Telraam.
 - Telraam is als derde partij gedocumenteerd met service-, API-, terms-, privacy- en datalicentielinks.
 
-Actuele publicatiestatus:
+### Eerdere releases en SVN-onderhoud
 
 1. WordPress.org bevestigde dat de commitrechten aan de hoofdlettergevoelige gebruikersnaam `Qndrs` zijn gekoppeld; hiermee is de eerdere `Access denied`-blokkade opgelost.
 2. De goedgekeurde versie `0.3.4` is in SVN `trunk` gepubliceerd onder revisie `3658249`.
 3. Vanuit de schone checkout `D:\_qndrs\Telraam-plugin\wordpress-org-svn-clean` is `trunk` gekopieerd naar `tags/0.3.4`; de tag bevat exact 20 bestanden en is gepubliceerd onder revisie `3658268`.
-4. De publieke pluginpagina is zichtbaar op `https://wordpress.org/plugins/qndrs-traffic-display-for-telraam/`. De Qndrs-iconen zijn in SVN-revisie `3658826` gepubliceerd; het CDN-bestand is technisch geverifieerd. Controleer na de CDN-cacheverwerking ook de visuele weergave op de pluginpagina.
-5. Na publicatie van `0.3.5` staat Stable runtime op `Translated 58`, `Waiting 5`, `Untranslated 0`, `Changes requested 0`, `Fuzzy 0` en `Warnings 0`. Development runtime staat op `Translated 58`, `Untranslated 5` en verder overal `0`. De translation-API levert nog alleen het Nederlandse languagepack voor `0.3.4`; het pakket voor `0.3.5` is nog niet gegenereerd.
-6. Stable Readme en Development Readme staan beide op `Translated 74`, met alle overige statussen op `0`. De nieuwe changelogregel `Confirmed compatibility with WordPress 7.1.` verschijnt op de Nederlandse pluginpagina nog in het Engels en is nog niet als nieuwe Readme-string in de telling zichtbaar.
-7. Metadata-patchrelease `0.3.5` is gepubliceerd vanuit Git-commit `c5fc0d2` en Git-tag `v0.3.5`. WordPress.org SVN `trunk` staat in revisie `3666106`, tag `0.3.5` in revisie `3666108`; de publieke API en pluginpagina tonen versie `0.3.5`, Tested up to `7.1` en de nieuwe changelog. De publieke ZIP is beschikbaar en exact tegen de SVN-tag gevalideerd.
-8. Laat de vijf wachtende Stable-runtimevertalingen goedkeuren, vertaal de nieuwe `0.3.5`-changelogregel zodra WordPress.org die in Stable Readme exposeert en controleer daarna generatie van het Nederlandse `0.3.5`-languagepack.
-9. Plaats na de resterende publieke controles een introductiebericht over de plugin in de Telraam-community.
-10. Gebruik voor toekomstig SVN-onderhoud de schone checkout. De oudere map `D:\_qndrs\Telraam-plugin\wordpress-org-svn` bevat lokale, onversioned CakePHP-bestanden onder `tags/0.3.4` en mag niet met brede toevoegcommando's worden gebruikt.
+4. De Qndrs-iconen zijn in SVN-revisie `3658826` gepubliceerd en via het CDN gecontroleerd.
+5. Versie `0.3.5` kwam uit Git-commit `c5fc0d2` en tag `v0.3.5`. De oorspronkelijke SVN-revisies waren `3666106` voor trunk en `3666108` voor de tag. In revisie `3831115` is de compatibiliteit in beide readmes bijgewerkt naar WordPress 7.2.
+6. Gebruik voor SVN-onderhoud de schone checkout. De oudere map `D:\_qndrs\Telraam-plugin\wordpress-org-svn` bevat lokale, ongeversioneerde CakePHP-bestanden onder `tags/0.3.4`.
+
+Een introductiebericht voor de Telraam-community staat nog op de wensenlijst.
 
 ## Telraam-documentatie die relevant blijft
 
