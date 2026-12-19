@@ -12,7 +12,14 @@ De migratie naar de publieke Telraam API v2 staat op `feature/telraam-api-v2`. W
 - Lokaal geslaagd met PHP 8.4.27: 27 regressietests en syntaxcontrole van alle 18 PHP-bestanden. Op WordPress 7.1 en 7.2 met SQLite zijn de shortcode, cache, beheerweergave en rapporten tot 90 dagen gecontroleerd met het officiële segmentvoorbeeld en gesimuleerde HTTP-antwoorden. De upgrade van de distributie van 0.3.5 naar 0.4.0 op 7.2 behield de testinstellingen.
 - Plugin Check 2.2.0 gaf op beide versies geen fouten en zes waarschuwingen. Deze betreffen drie bestaande directe databasebewerkingen voor de gelijktijdigheidscontrole in `Client.php`. Een gecachte waarde is hiervoor ongeschikt omdat het vastleggen van een verzoek in één databasebewerking moet gebeuren.
 - De distributie bevat 20 bestanden. De readme van de publieke 0.3.5-zip vermeldt inmiddels WordPress 7.2, terwijl de Git-tag van 0.3.5 nog 7.1 vermeldt. De overige 19 bestanden komen overeen.
-- Open bij de voorbereiding van deze branch: de live vergelijking met dezelfde UTC-uren op de WordPress-testsite en controle van de nieuwe workflowrun. Zie `TESTING.md`. Er is geen SVN-publicatie uitgevoerd.
+## Praktijktest van 19 december 2026
+
+- De code van `9e52d72` is geïnstalleerd op de WordPress 7.2-testsite. De 20 bestanden in de installatie-zip zijn vergeleken met de Git-bestanden. [GitHub Actions](https://github.com/Qndrs/telraam/actions/runs/50492356270) slaagde met PHP 8.3 en 8.4 en met WordPress 6.5 en MySQL 8.0.
+- De tokenstatus, het segment, de standaardperiode en de cacheduur bleven gelijk. De v2-verbindingstest gaf 23 uurregels. Alle vijf bestaande weergaven bleven werken. Van de 50 zichtbare, overeenkomstige UTC-uren in v1 en v2 waren alle vijf tellingen en de getoonde uptime gelijk.
+- De live rapporten van 15, 60 en 90 dagen hadden respectievelijk 359, 1.437 en 2.157 unieke uren. Voor alle drie kwamen de vijf totalen overeen met de som van de weergegeven uurregels. Alle gedeelde uurregels van de kortere rapporten kwamen overeen met het rapport van 90 dagen.
+- Er waren geen onderbrekingen op de zes overgangen tussen de zeven deelverzoeken van het langste rapport. Twee uren ontbraken binnen de reeks, op 24 oktober 2026 om 23.00 UTC en 25 oktober 2026 om 01.00 UTC. Deze ontbraken ook in het rapport van 60 dagen met andere grenzen. De oorzaak is niet vastgesteld. De plugin vult ontbrekende uren niet met nullen.
+- Plugin Check op de testsite bevestigde de zes bovenstaande waarschuwingen en gaf geen fouten. De nieuwe Engelstalige beheerstrings moeten bij vrijgave nog worden vertaald.
+- Geen merge naar `main` en geen publicatie op WordPress.org. Publicatie volgt alleen na afzonderlijk besluit.
 
 ## Verbeteringen uit de basiscommit na 0.3.5
 
