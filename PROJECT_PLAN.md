@@ -29,9 +29,9 @@ Eerste concrete testcase:
 
 ## Telraam API uitgangspunten
 
-De plugin gebruikt in eerste instantie:
+De plugin gebruikt vanaf 0.4.0 de publieke API v2:
 
-- Endpoint: `https://telraam-api.net/v1/reports/traffic`
+- Endpoint: `https://telraam-api.net/v2/reports/traffic`
 - Methode: `POST`
 - Header: `X-Api-Key`
 - Header: `Content-Type: application/json`
@@ -42,9 +42,9 @@ Voorbeeld request-body:
 
 ```json
 {
-  "id": "9000010390",
-  "time_start": "2026-07-17 00:00:00Z",
-  "time_end": "2026-07-24 00:00:00Z",
+  "id": 9000010390,
+  "time_start": "2026-07-17T00:00:00Z",
+  "time_end": "2026-07-24T00:00:00Z",
   "level": "segments",
   "format": "per-hour"
 }
@@ -52,10 +52,10 @@ Voorbeeld request-body:
 
 Belangrijke API-beperkingen:
 
-- Rate limit: 1 request per seconde
-- Burst: 1 request
-- Quota: 1000 requests per dag voor gewone API-gebruikers
-- Traffic report periodes mogen maximaal 3 maanden per request beslaan
+- Het abonnement bepaalt het quotum. De plugin laat minstens 1,1 seconde tussen verzoeken op dezelfde site.
+- Maximaal 14 dagen per verzoek. Deel een periode van 1 tot 90 dagen op in aansluitende UTC-intervallen met een exclusieve eindtijd.
+- Combineer de beide richtingen uit `data.counts_legacy` op dezelfde positie in `dates`. Houd nachtverkeer apart. Bewaar alleen een volledig gevalideerd rapport.
+- Specificatie en migratiehandleiding staan op https://faq.telraam.net/en/api-v2
 
 Caching is daarom een kernonderdeel van de plugin, geen optimalisatie achteraf.
 
@@ -117,7 +117,7 @@ De API client moet:
 
 Caching via transients:
 
-- cache-key gebaseerd op segment-ID, periode, level en format
+- cache-key gebaseerd op API-versie, generatie, segment-ID, periode, level en format
 - standaard cacheduur 1 uur
 - handmatig cache legen via admin
 - toekomstige uitbreiding naar cron-refresh mogelijk

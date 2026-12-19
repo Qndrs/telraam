@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace Qndrs\TelraamInzicht\Admin;
 
 use Qndrs\TelraamInzicht\Api\Client;
-use Qndrs\TelraamInzicht\Api\TrafficReportNormalizer;
 use Qndrs\TelraamInzicht\Api\TrafficReportRepository;
 
 if (! defined('ABSPATH')) {
@@ -264,7 +263,7 @@ final class SettingsPage
                                 />
                                 <span><?php esc_html_e('days', 'qndrs-traffic-display-for-telraam'); ?></span>
                             </div>
-                            <p class="description"><?php esc_html_e('Traffic report requests are limited to a maximum period of 90 days.', 'qndrs-traffic-display-for-telraam'); ?></p>
+                            <p class="description"><?php esc_html_e('Choose 1 to 90 days. The plugin requests up to 14 days at a time from Telraam API v2.', 'qndrs-traffic-display-for-telraam'); ?></p>
                         </div>
 
                         <div class="qndrs-telraam-admin__field qndrs-telraam-admin__field--wide">
@@ -383,12 +382,10 @@ final class SettingsPage
                 ]
             );
         } else {
-            $normalized_report = (new TrafficReportNormalizer())->normalize($report);
-
             self::store_api_test_result(
                 [
                     'status' => 'success',
-                    'rows' => count($normalized_report['rows']),
+                    'rows' => count($report['rows']),
                 ]
             );
         }
@@ -471,7 +468,7 @@ final class SettingsPage
                 esc_html(
                     sprintf(
                         /* translators: %d: number of normalized traffic rows returned by the API test. */
-                        __('The Telraam API connection works. The test returned %d traffic rows.', 'qndrs-traffic-display-for-telraam'),
+                        __('The Telraam API v2 connection works. The test returned %d hourly rows.', 'qndrs-traffic-display-for-telraam'),
                         absint($result['rows'] ?? 0)
                     )
                 )
@@ -619,7 +616,7 @@ final class SettingsPage
         />
         <span><?php esc_html_e('days', 'qndrs-traffic-display-for-telraam'); ?></span>
         <p class="description">
-            <?php esc_html_e('Traffic report requests are limited to a maximum period of 90 days.', 'qndrs-traffic-display-for-telraam'); ?>
+            <?php esc_html_e('Choose 1 to 90 days. The plugin requests up to 14 days at a time from Telraam API v2.', 'qndrs-traffic-display-for-telraam'); ?>
         </p>
         <?php
     }

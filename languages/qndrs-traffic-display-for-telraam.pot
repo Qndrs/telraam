@@ -2,39 +2,32 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Qndrs Traffic Display for Telraam 0.3.5\n"
-"Report-Msgid-Bugs-To: https://github.com/Qndrs/telraam/issues\n"
-"POT-Creation-Date: 2026-07-24 00:00+0000\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-19T13:16:09+00:00\n"
+"Project-Id-Version: Qndrs Traffic Display for Telraam 0.4.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Qndrs/telraam/issues\n"
 "X-Domain: qndrs-traffic-display-for-telraam\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
-msgid "Qndrs Traffic Display for Telraam requires PHP %1$s or higher. Your server is running PHP %2$s."
-msgstr ""
-
-msgid "Qndrs Traffic Display for Telraam activation failed"
-msgstr ""
-
-msgid "Qndrs Traffic Display for Telraam requires PHP %1$s or higher. Your server is running PHP %2$s. The plugin has not been loaded."
-msgstr ""
-
+#. Plugin Name of the plugin
 msgid "Qndrs Traffic Display for Telraam"
 msgstr ""
 
-msgid "Telraam API"
+#. Description of the plugin
+msgid "Display Telraam traffic statistics on your WordPress website."
 msgstr ""
 
-msgid "API token"
+#. Author of the plugin
+msgid "Qndrs"
 msgstr ""
 
-msgid "Default segment ID"
-msgstr ""
-
-msgid "Default period"
-msgstr ""
-
-msgid "Cache duration"
+#. Author URI of the plugin
+msgid "https://qndrs.nl"
 msgstr ""
 
 msgid "You do not have permission to manage Telraam settings."
@@ -43,25 +36,25 @@ msgstr ""
 msgid "Configure the Telraam API connection and default display settings for traffic statistics."
 msgstr ""
 
-msgid "Save settings"
+msgid "API token saved."
 msgstr ""
 
-msgid "Cache"
+msgid "No API token saved."
 msgstr ""
 
-msgid "Clear cached traffic data for the currently configured default segment and period."
-msgstr ""
-
-msgid "Clear cache"
-msgstr ""
-
-msgid "You do not have permission to clear the Telraam cache."
-msgstr ""
-
-msgid "The Telraam cache has been cleared."
+msgid "Telraam API"
 msgstr ""
 
 msgid "Enter your Telraam API token and choose sensible defaults for frontend shortcodes."
+msgstr ""
+
+msgid "API token"
+msgstr ""
+
+msgid "Test API connection"
+msgstr ""
+
+msgid "Clear API token"
 msgstr ""
 
 msgid "An API token is currently saved. Leave this field empty to keep the existing token."
@@ -70,58 +63,106 @@ msgstr ""
 msgid "Paste your Telraam API token. It will not be shown on the frontend."
 msgstr ""
 
+msgid "Default segment ID"
+msgstr ""
+
 msgid "Default Telraam segment ID used when a shortcode does not specify an ID."
+msgstr ""
+
+msgid "Default period"
 msgstr ""
 
 msgid "days"
 msgstr ""
 
-msgid "Traffic report requests are limited to a maximum period of 90 days."
+msgid "Choose 1 to 90 days. The plugin requests up to 14 days at a time from Telraam API v2."
+msgstr ""
+
+msgid "Cache duration"
 msgstr ""
 
 msgid "minutes"
 msgstr ""
 
+msgid "Clear cache"
+msgstr ""
+
 msgid "Caching protects your Telraam API quota. The Telraam API allows limited request rates."
+msgstr ""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "You do not have permission to clear the Telraam API token."
+msgstr ""
+
+msgid "You do not have permission to test the Telraam API connection."
+msgstr ""
+
+msgid "You do not have permission to clear the Telraam cache."
+msgstr ""
+
+#. translators: %d: number of normalized traffic rows returned by the API test.
+#, php-format
+msgid "The Telraam API v2 connection works. The test returned %d hourly rows."
+msgstr ""
+
+#. translators: %s: public-safe API error message.
+#, php-format
+msgid "The Telraam API connection test failed: %s"
+msgstr ""
+
+msgid "Unknown error."
+msgstr ""
+
+msgid "The Telraam cache has been cleared."
+msgstr ""
+
+msgid "The Telraam API token has been cleared."
+msgstr ""
+
+msgid "API token status:"
+msgstr ""
+
+msgid "API token saved"
+msgstr ""
+
+msgid "No API token saved"
 msgstr ""
 
 msgid "The Telraam API token is missing."
 msgstr ""
 
-msgid "The Telraam segment ID is missing."
+msgid "Provide a valid Telraam segment ID."
 msgstr ""
 
 msgid "The Telraam API request failed."
 msgstr ""
 
+#. translators: %d: HTTP response status code.
+#, php-format
 msgid "The Telraam API returned an unexpected HTTP status: %d."
 msgstr ""
 
 msgid "The Telraam API returned invalid JSON."
 msgstr ""
 
-msgid "No Telraam segment ID was provided."
+msgid "The Telraam API is busy. Please try again shortly."
+msgstr ""
+
+msgid "The Telraam API returned an unexpected traffic report. Please try again later."
 msgstr ""
 
 msgid "Traffic data"
 msgstr ""
 
-msgid "Segment %1$s, last %2$d days."
+msgid "No Telraam segment ID was provided."
 msgstr ""
 
-msgid "Segment %s, last day."
+msgid "No traffic rows were returned by the Telraam API."
 msgstr ""
 
 msgid "Traffic totals"
-msgstr ""
-
-msgid "Hourly traffic rows for segment %s, last day."
-msgstr ""
-
-msgid "Hourly traffic rows for segment %1$s, last %2$d days."
-msgstr ""
-
-msgid "%1$s Showing %2$d of %3$d rows."
 msgstr ""
 
 msgid "Pedestrians"
@@ -139,13 +180,35 @@ msgstr ""
 msgid "Night traffic"
 msgstr ""
 
-msgid "No traffic rows were returned by the Telraam API."
+msgid "Uptime"
+msgstr ""
+
+#. translators: %s: segment ID.
+#, php-format
+msgid "Segment %s, last day."
+msgstr ""
+
+#. translators: 1: segment ID, 2: number of days.
+#, php-format
+msgid "Segment %1$s, last %2$d days."
+msgstr ""
+
+#. translators: %s: segment ID.
+#, php-format
+msgid "Hourly traffic rows for segment %s, last day."
+msgstr ""
+
+#. translators: 1: segment ID, 2: number of days.
+#, php-format
+msgid "Hourly traffic rows for segment %1$s, last %2$d days."
+msgstr ""
+
+#. translators: 1: table caption, 2: number of visible rows, 3: total number of rows.
+#, php-format
+msgid "%1$s Showing %2$d of %3$d rows."
 msgstr ""
 
 msgid "Time"
-msgstr ""
-
-msgid "Uptime"
 msgstr ""
 
 msgid "Night"
@@ -154,59 +217,20 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
+#. translators: %s: uptime percentage.
+#, php-format
 msgid "%s%%"
 msgstr ""
 
-msgid "API connection test"
+#. translators: 1: required PHP version, 2: current PHP version.
+#, php-format
+msgid "Qndrs Traffic Display for Telraam requires PHP %1$s or higher. Your server is running PHP %2$s."
 msgstr ""
 
-msgid "Test the saved API token and default segment with a one-day traffic report request."
+msgid "Qndrs Traffic Display for Telraam activation failed"
 msgstr ""
 
-msgid "Test API connection"
-msgstr ""
-
-msgid "You do not have permission to test the Telraam API connection."
-msgstr ""
-
-msgid "The Telraam API connection works. The test returned %d traffic rows."
-msgstr ""
-
-msgid "The Telraam API connection test failed: %s"
-msgstr ""
-
-msgid "Unknown error."
-msgstr ""
-
-msgid "API token status:"
-msgstr ""
-
-msgid "API token saved"
-msgstr ""
-
-msgid "API token saved."
-msgstr ""
-
-msgid "No API token saved"
-msgstr ""
-
-msgid "No API token saved."
-msgstr ""
-
-msgid "API token management"
-msgstr ""
-
-msgid "Remove the saved Telraam API token from this WordPress site. This does not revoke the token in Telraam."
-msgstr ""
-
-msgid "Clear API token"
-msgstr ""
-
-msgid "You do not have permission to clear the Telraam API token."
-msgstr ""
-
-msgid "The Telraam API token has been cleared."
-msgstr ""
-
-msgid "The Telraam API is busy. Please try again shortly."
+#. translators: 1: required PHP version, 2: current PHP version.
+#, php-format
+msgid "Qndrs Traffic Display for Telraam requires PHP %1$s or higher. Your server is running PHP %2$s. The plugin has not been loaded."
 msgstr ""

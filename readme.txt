@@ -2,9 +2,9 @@
 Contributors: qndrs
 Tags: traffic, statistics, mobility, shortcode, data
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.3.5
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,8 @@ Current shortcode:
 With attributes:
 
 `[qndrs_telraam_segment id="9000010390" days="7"]`
+
+Set `days` to a value from 1 to 90. The default is 7 days. The public Telraam API v2 accepts up to 14 days per request. A 30-day report needs three requests on a cache miss, and a 90-day report needs seven. A longer report can take several seconds to load. Repeated views use the cached result.
 
 Table view:
 
@@ -58,13 +60,13 @@ Live API calls are coordinated across concurrent visitors on the same WordPress 
 
 This plugin connects to the Telraam API to retrieve traffic statistics for the Telraam segment configured by the site administrator or provided in a shortcode.
 
-The plugin sends an HTTPS POST request to `https://telraam-api.net/v1/reports/traffic` when cached data is not available, when the API connection test is used, or when the cache is manually refreshed. The request includes the configured Telraam API token in the `X-Api-Key` header and a JSON body containing the requested segment ID, start time, end time, report level, and report format. The plugin does not send WordPress user data or visitor data to Telraam.
+The plugin sends an HTTPS POST request to `https://telraam-api.net/v2/reports/traffic` when cached data is not available, when the API connection test is used, or when the cache is manually refreshed. The request includes the configured Telraam API token in the `X-Api-Key` header and a JSON body containing the requested segment ID, start time, end time, report level, and report format. The plugin does not send WordPress user data or visitor data to Telraam.
 
 Traffic data returned by Telraam is displayed on the site frontend and may be cached in WordPress transients for the configured cache duration.
 
 Telraam service: https://telraam.net/
 
-Telraam API documentation: https://faq.telraam.net/en/category/2/data-interpretation-and-the-telraam-api
+Telraam API documentation: https://faq.telraam.net/en/api-v2
 
 Telraam terms of use: https://telraam.net/en/terms-of-use
 
@@ -90,6 +92,14 @@ This plugin is not affiliated with or endorsed by Telraam. Telraam API use is su
 
 Yes. The plugin uses the Telraam API and needs a valid API token.
 
+= Do I need to change anything when upgrading from 0.3.5? =
+
+Keep your existing API token, settings and shortcodes. The plugin refreshes v1 reports automatically on first use. If you also use a page cache, clear it after upgrading.
+
+= How are hourly counts calculated? =
+
+For each category, the plugin adds both directions before rounding to a whole number for each hour. The totals add those hourly values. Night traffic stays separate. If neither direction has a measurement, the value is shown as unknown. Report times follow your WordPress time zone.
+
 = Does the plugin store my API token? =
 
 Yes. The token is stored as a WordPress option. It is not shown on the frontend and can be cleared from the settings page.
@@ -111,6 +121,13 @@ Not yet. This is planned for a later version.
 Yes. The plugin uses the `qndrs-traffic-display-for-telraam` text domain and is prepared for WordPress.org language packs.
 
 == Changelog ==
+
+= 0.4.0 =
+
+* Migrate traffic reports and the connection test to Telraam API v2.
+* Preserve existing shortcodes and reporting periods up to 90 days by combining requests of up to 14 days.
+* Validate hourly counts and keep missing measurements separate from zero counts.
+* Cache complete reports only and coordinate API requests across visitors. Clearing the cache or removing the API token now invalidates all segments and periods.
 
 = 0.3.5 =
 

@@ -18,9 +18,10 @@ if (! defined('ABSPATH')) {
  */
 final class Client
 {
-    private const TRAFFIC_REPORT_ENDPOINT = 'https://telraam-api.net/v1/reports/traffic';
+    private const TRAFFIC_REPORT_ENDPOINT = 'https://telraam-api.net/v2/reports/traffic';
     private const REQUEST_TIMEOUT = 15;
     private const MAX_DAYS = 90;
+    private const WINDOW_DAYS = 14;
     private const REQUEST_LOCK_OPTION = 'qndrs_telraam_inzicht_request_lock';
     private const REQUEST_LOCK_SECONDS = 60;
     private const RATE_LIMIT_RETRY_DELAY_MICROSECONDS = 1100000;
@@ -62,14 +63,51 @@ final class Client
             );
         }
 
-        if ('' === $segment_id) {
+        $id = filter_var(ltrim($segment_id, '0'), FILTER_VALIDATE_INT);
+        if (false === $id) {
             return new \WP_Error(
                 'qndrs_telraam_inzicht_missing_segment_id',
-                __('The Telraam segment ID is missing.', 'qndrs-traffic-display-for-telraam')
+                __('Provide a valid Telraam segment ID.', 'qndrs-traffic-display-for-telraam')
             );
         }
 
-        $response = $this->send_traffic_report_request($segment_id, $days);
+        // Freeze both bounds once. Telraam includes time_start and excludes
+        // time_end, so adjacent UTC windows also work across DST changes.
+        $end = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
+        $start = $end->modify(sprintf('-%d days', $days));
+        $rows = [];
+
+        while ($start < $end) {
+            $stop = min($end, $start->modify(sprintf('+%d days', self::WINDOW_DAYS)));
+            $window = $this->fetch_window($id, $start, $stop);
+            if (is_wp_error($window)) {
+                // Never pass a truncated report to the cache or the shortcode.
+                return $window;
+            }
+            foreach ($window as $timestamp => $row) {
+                if (isset($rows[$timestamp]) && $rows[$timestamp] !== $row) {
+                    return TrafficReportNormalizer::invalid_report();
+                }
+                $rows[$timestamp] = $row;
+            }
+            $start = $stop;
+        }
+
+        return TrafficReportNormalizer::summarize($rows);
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>|\WP_Error
+     */
+    private function fetch_window(int $segment_id, \DateTimeImmutable $start, \DateTimeImmutable $end): array|\WP_Error
+    {
+        $response = $this->send_traffic_report_request([
+            'id' => $segment_id,
+            'time_start' => $start->format('Y-m-d\TH:i:s\Z'),
+            'time_end' => $end->format('Y-m-d\TH:i:s\Z'),
+            'level' => 'segments',
+            'format' => 'per-hour',
+        ]);
 
         if (is_wp_error($response)) {
             if ('qndrs_telraam_inzicht_request_busy' === $response->get_error_code()) {
@@ -111,34 +149,7 @@ final class Client
             );
         }
 
-        return $decoded;
-    }
-
-    /**
-     * Build the traffic report request payload.
-     *
-     * @param string $segment_id Telraam segment ID.
-     * @param int    $days Number of days.
-     * @return array{
-     *     id: string,
-     *     time_start: string,
-     *     time_end: string,
-     *     level: string,
-     *     format: string
-     * }
-     */
-    private function build_traffic_report_payload(string $segment_id, int $days): array
-    {
-        $end = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
-        $start = $end->modify(sprintf('-%d days', $days));
-
-        return [
-            'id' => $segment_id,
-            'time_start' => $start->format('Y-m-d H:i:s\Z'),
-            'time_end' => $end->format('Y-m-d H:i:s\Z'),
-            'level' => 'segments',
-            'format' => 'per-hour',
-        ];
+        return TrafficReportNormalizer::hourly_rows($decoded, $segment_id);
     }
 
     /**
@@ -148,13 +159,11 @@ final class Client
      * Contending cold-cache requests fail without calling Telraam; cached
      * reports remain available. Retry one HTTP 429 response.
      *
-     * @param string $segment_id Telraam segment ID.
-     * @param int    $days Number of days.
+     * @param array<string, int|string> $payload One public v2 request.
      * @return array<string, mixed>|\WP_Error
      */
-    private function send_traffic_report_request(string $segment_id, int $days): array|\WP_Error
+    private function send_traffic_report_request(array $payload): array|\WP_Error
     {
-        $payload = $this->build_traffic_report_payload($segment_id, $days);
         $response = null;
 
         for ($attempt = 0; $attempt < 2; $attempt++) {
@@ -178,6 +187,7 @@ final class Client
                     self::TRAFFIC_REPORT_ENDPOINT,
                     [
                         'timeout' => self::REQUEST_TIMEOUT,
+                        'redirection' => 0,
                         'headers' => [
                             'Content-Type' => 'application/json',
                             'X-Api-Key' => $this->api_token,

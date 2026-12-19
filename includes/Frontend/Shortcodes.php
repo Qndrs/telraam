@@ -11,7 +11,6 @@ namespace Qndrs\TelraamInzicht\Frontend;
 
 use Qndrs\TelraamInzicht\Admin\SettingsPage;
 use Qndrs\TelraamInzicht\Api\Client;
-use Qndrs\TelraamInzicht\Api\TrafficReportNormalizer;
 use Qndrs\TelraamInzicht\Api\TrafficReportRepository;
 
 if (! defined('ABSPATH')) {
@@ -107,7 +106,7 @@ final class Shortcodes
     /**
      * Render a report.
      *
-     * @param array<string, mixed> $report Telraam API response.
+     * @param array<string, mixed> $report Validated hourly data and totals.
      * @param string               $segment_id Telraam segment ID.
      * @param int                  $days Number of requested days.
      * @param string               $view Requested shortcode view.
@@ -116,9 +115,12 @@ final class Shortcodes
      */
     private static function render_report(array $report, string $segment_id, int $days, string $view, ?int $rows_limit, ?string $title): string
     {
-        $normalized_report = (new TrafficReportNormalizer())->normalize($report);
-        $rows = $normalized_report['rows'];
-        $summary = $normalized_report['summary'];
+        $rows = $report['rows'];
+        if ([] === $rows) {
+            return '<p class="qndrs-traffic-display-for-telraam__empty">' . esc_html__('No traffic rows were returned by the Telraam API.', 'qndrs-traffic-display-for-telraam') . '</p>';
+        }
+
+        $summary = $report['summary'];
         $component_id = wp_unique_id('qndrs-traffic-display-for-telraam-');
         $heading_id = $component_id . 'heading';
         $summary_heading_id = $component_id . 'summary-heading';
@@ -233,11 +235,11 @@ final class Shortcodes
      *
      * @param array<int, array{
      *     time: string,
-     *     pedestrians: int,
-     *     two_wheelers: int,
-     *     cars: int,
-     *     heavy_vehicles: int,
-     *     night: int,
+     *     pedestrians: int|null,
+     *     two_wheelers: int|null,
+     *     cars: int|null,
+     *     heavy_vehicles: int|null,
+     *     night: int|null,
      *     uptime: float|null
      * }> $rows Normalized traffic rows.
      * @param string $segment_id Telraam segment ID.
@@ -246,10 +248,6 @@ final class Shortcodes
      */
     private static function render_table(array $rows, string $segment_id, int $days, ?int $rows_limit): string
     {
-        if ([] === $rows) {
-            return '<p class="qndrs-traffic-display-for-telraam__empty">' . esc_html__('No traffic rows were returned by the Telraam API.', 'qndrs-traffic-display-for-telraam') . '</p>';
-        }
-
         usort(
             $rows,
             static function (array $first, array $second): int {
@@ -344,9 +342,9 @@ final class Shortcodes
     /**
      * Format a traffic count for display.
      */
-    private static function format_count(int $count): string
+    private static function format_count(?int $count): string
     {
-        return number_format_i18n($count);
+        return null === $count ? __('Unknown', 'qndrs-traffic-display-for-telraam') : number_format_i18n($count);
     }
 
     /**

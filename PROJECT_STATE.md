@@ -1,32 +1,32 @@
 # Qndrs Traffic Display for Telraam - Projectstate
 
-Laatste update: 2026-10-23
+Laatste update: 2026-12-19
 
-## Korte status
+## Werkversie 0.4.0
 
-`qndrs-traffic-display-for-telraam` is functioneel MVP-klaar en versie `0.3.5` is succesvol gepubliceerd op WordPress.org. De releasebron staat in Git-commit `c5fc0d283f402ac06d1ebfe3f5e033a36e683288` en tag `v0.3.5`; SVN `trunk` is bijgewerkt in revisie `3666106` en de schone release-tag `0.3.5` met 20 bestanden is gepubliceerd in revisie `3666108`. De publieke WordPress.org-API toont versie `0.3.5`, `Tested up to: 7.1` en de nieuwe download. De Nederlandse Stable Readme-set staat nog op `74/74`, maar de nieuwe changelogregel voor `0.3.5` verschijnt voorlopig in het Engels. Van de `63` Stable-runtimevertalingen zijn `58` goedgekeurd en staan `5` op `Waiting`; het officiële Nederlandse runtime-languagepack is nog alleen voor versie `0.3.4` beschikbaar.
+De migratie naar de publieke Telraam API v2 staat op `feature/telraam-api-v2`. WordPress.org biedt nog 0.3.5 aan. Houd de release en de merge naar `main` apart van de praktijktest.
 
-De plugin toont Telraam verkeersstatistieken via shortcode, gebruikt de WordPress HTTP API voor Telraam API-calls, cached responses met transients, heeft een compacte adminpagina en is internationaliseerbaar opgezet voor WordPress.org language packs.
+- Het endpoint is `POST /v2/reports/traffic`. Het bestaande token, de instellingen, de shortcode en de maximale rapportduur van 90 dagen blijven gelijk. Telraam beëindigt v1 op 1 juni 2027.
+- Per verzoek geldt een maximum van 14 dagen. Eén rapport gebruikt maximaal zeven aansluitende UTC-intervallen, exclusief eventuele herhalingen bij HTTP 429. Alleen een volledig gevalideerd rapport gaat naar de nieuwe cache. De oude transients verlopen vanzelf.
+- De plugin koppelt de kolommen van `data.counts_legacy` en `data.uptime` aan `dates`. De tellingen per uur worden na optellen van beide richtingen afgerond. Nachtverkeer blijft apart. Twee ontbrekende richtingswaarden leveren een onbekende telling op.
+- Lokaal geslaagd met PHP 8.4.27: 27 regressietests en syntaxcontrole van alle 18 PHP-bestanden. Op WordPress 7.1 en 7.2 met SQLite zijn de shortcode, cache, beheerweergave en rapporten tot 90 dagen gecontroleerd met het officiële segmentvoorbeeld en gesimuleerde HTTP-antwoorden. De upgrade van de distributie van 0.3.5 naar 0.4.0 op 7.2 behield de testinstellingen.
+- Plugin Check 2.2.0 gaf op beide versies geen fouten en zes waarschuwingen. Deze betreffen drie bestaande directe databasebewerkingen voor de gelijktijdigheidscontrole in `Client.php`. Een gecachte waarde is hiervoor ongeschikt omdat het vastleggen van een verzoek in één databasebewerking moet gebeuren.
+- De distributie bevat 20 bestanden. De readme van de publieke 0.3.5-zip vermeldt inmiddels WordPress 7.2, terwijl de Git-tag van 0.3.5 nog 7.1 vermeldt. De overige 19 bestanden komen overeen.
+- Open bij de voorbereiding van deze branch: de live vergelijking met dezelfde UTC-uren op de WordPress-testsite en controle van de nieuwe workflowrun. Zie `TESTING.md`. Er is geen SVN-publicatie uitgevoerd.
 
-De GitHub-repository `Qndrs/telraam` is publiek; de release op WordPress.org en de Nederlandse vertaling zijn eveneens publiek beschikbaar.
+## Verbeteringen uit de basiscommit na 0.3.5
 
-## Lokale verbeteringen na release 0.3.5
-
-- De reviewpunten zijn lokaal verwerkt; versie `0.3.5` blijft de laatst gepubliceerde release. Deze codewijzigingen zijn nog niet gepubliceerd of gedeployed.
 - `Clear cache` en API-token wissen invalideren alle segment-/periodecombinaties via een cachegeneratie. Oude transients vervallen op hun bestaande TTL; een lopend API-request kan de nieuwe generatie niet opnieuw vullen met oude data.
 - Een sitebrede databaselease voorkomt gelijktijdige live API-calls en bewaart na afloop 1,1 seconde cooldown. Een onderbroken proces blokkeert maximaal 60 seconden; koude-cachebezoekers krijgen bij concurrentie een tijdelijke melding. Andere sites/apps met hetzelfde token vallen buiten deze coördinatie.
 - Gerichte regressietests zonder dependencies en een database-integratietest staan in `tests/`; uitvoering en grenzen staan in `TESTING.md`. CI-configuratie draait regressies op PHP 8.3/8.4 en databasecontroles op WordPress 6.5/MySQL 8.0.
-- Lokaal geverifieerd: 20 regressietests en syntaxcontroles van alle 15 bijgehouden PHP-bestanden plus de drie testbestanden geslaagd met PHP 8.4.22. De database-integratietest, GitHub Actions en Plugin Check zijn voor deze wijzigingen nog niet uitgevoerd; lokale Docker-toegang is niet beschikbaar.
-- Eerstvolgende stap: laat CI inclusief database-integratie draaien en controleer de gewijzigde plugin met Plugin Check en een handmatige smoke-test op de WordPress-testsite vóór een nieuwe release.
 
 ## Repo
 
 - Lokale repo: `D:\_qndrs\Telraam-plugin\telraam`
 - Remote: `https://github.com/Qndrs/telraam.git`
-- Branch: `main`
+- Werkbranch: `feature/telraam-api-v2` vanaf `94c71e2` op `main`
 - Releasebron: `c5fc0d283f402ac06d1ebfe3f5e033a36e683288 Release version 0.3.5`; Git-tag `v0.3.5`
-- Huidige werkversie: `0.3.5` (gepubliceerd)
-- GitHub `main` en de dereferenced tag `v0.3.5` wijzen naar dezelfde releasebroncommit.
+- Huidige werkversie: `0.4.0` (testversie)
 - De werkboom bevat twee ongetrackte mappen: `includes/Api/smb/` en `includes/Api/streams/`. Deze zijn lokaal aangemaakt op 27 juli 2026, na de release-ZIP van 25 juli 2026, en zitten niet in die ZIP. Herkomst en beoogd gebruik zijn niet vastgesteld; niet committen, verwijderen of in een nieuwe distributie opnemen voordat dit is beoordeeld.
 - Tijdens de preflight voor `0.3.5` bleken oude PSR-log-testbestanden en Bootstrap-assets per ongeluk onder `.git/refs/Test` en `.git/objects/80` te staan. De vijf vervuilde bronpaden zijn zonder verwijdering verplaatst naar `D:\_qndrs\Telraam-plugin\git-recovery-quarantine-20260826`; daarna is `git fsck --full --no-reflogs` zonder fouten afgerond en werkt Git-refverwerking weer normaal.
 
@@ -44,7 +44,7 @@ De GitHub-repository `Qndrs/telraam` is publiek; de release op WordPress.org en 
 - Licentie: GPL-2.0-or-later
 - Minimum PHP: 8.3
 - Requires at least: WordPress 6.5
-- Tested up to: WordPress 7.1
+- Tested up to: WordPress 7.2
 
 ## MVP-functionaliteit
 
@@ -122,7 +122,7 @@ Belangrijk diagnosepunt uit test:
 - Lokale distributie-ZIP's staan buiten de repo in `D:\_qndrs\Telraam-plugin\pub`
 - De gecorrigeerde review-ZIP staat voor upload zonder versienummer als `D:\_qndrs\Telraam-plugin\pub\qndrs-traffic-display-for-telraam.zip`; een identieke lokale reserve staat als `qndrs-traffic-display-for-telraam-0.3.4.zip` (SHA-256 `7a7f1051b62fa0339d04237f8f41a825595900c64097118807684d2e4527936d`).
 - De lokale testkandidaat voor metadata-patchrelease `0.3.5` staat als `D:\_qndrs\Telraam-plugin\pub\qndrs-traffic-display-for-telraam-0.3.5-rc.zip` (20 bestanden, één correcte pluginroot, slash-genormaliseerde ZIP-paden, SHA-256 `951ad9afa196ac1027acf6c9d2475258ff3da2516d463e6ba490d6a07b67b5f4`). Deze kandidaat is op de WordPress 7.1-testsite door Plugin Check gecontroleerd zonder fouten en is daarna als versie `0.3.5` gepubliceerd.
-- De publieke WordPress.org-ZIP voor `0.3.5` bevat exact dezelfde 20 bestanden als SVN-tag `0.3.5`, zonder uitgesloten projectdocs, gitdata of onbekende API-mappen en zonder hashverschillen per bestand. Publieke ZIP-SHA-256: `e2da975386d37651487d1e6f3e06d18b9a6f72e16becb03dce51b63938128111`.
+- De oorspronkelijke WordPress.org-ZIP voor `0.3.5` uit augustus bevat exact dezelfde 20 bestanden als SVN-tag `0.3.5`, zonder uitgesloten projectdocs, gitdata of onbekende API-mappen en zonder hashverschillen per bestand. Publieke ZIP-SHA-256: `e2da975386d37651487d1e6f3e06d18b9a6f72e16becb03dce51b63938128111`.
 - ZIP-mapstructuur: `qndrs-traffic-display-for-telraam/`
 - ZIP bevat het hoofdpluginbestand.
 - ZIP sluit projectdocumentatie en gitdata uit.
@@ -181,7 +181,7 @@ Actuele publicatiestatus:
 ## Telraam-documentatie die relevant blijft
 
 - Telraam: https://telraam.net/
-- Telraam API documentatie: https://faq.telraam.net/en/category/2/data-interpretation-and-the-telraam-api
+- Telraam API documentatie: https://faq.telraam.net/en/api-v2
 - Telraam API tokeninformatie: https://faq.telraam.net/article/397/api-token-information-update
 - Telraam data licensing overview: https://telraam.net/en/network
 - Telraam terms of use: https://telraam.net/en/terms-of-use

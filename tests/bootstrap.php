@@ -67,7 +67,7 @@ namespace {
     function wp_remote_post(string $url, array $args): array|WP_Error {
         $GLOBALS['calls'][] = [$url, $args];
         if (isset($GLOBALS['during_http'])) { ($GLOBALS['during_http'])(); }
-        return array_shift($GLOBALS['responses']) ?? ['response' => ['code' => 200], 'body' => '{"report":[]}'];
+        return array_shift($GLOBALS['responses']) ?? v2_response(['message' => 'ok', 'dates' => [], 'data' => []]);
     }
     function wp_remote_retrieve_response_code(array $response): int { return $response['response']['code']; }
     function wp_remote_retrieve_body(array $response): string { return $response['body'] ?? ''; }
@@ -80,6 +80,7 @@ namespace {
     function wp_unique_id(string $prefix): string { static $id = 0; return $prefix . ++$id; }
     function number_format_i18n(int|float $number, int $decimals = 0): string { return number_format($number, $decimals); }
     function wp_date(string $format, int $timestamp): string { return gmdate($format, $timestamp); }
+    function get_current_user_id(): int { return 17; }
     function current_user_can(string $capability): bool { return $GLOBALS['authorized']; }
     function wp_die(string $message): never { throw new RuntimeException('forbidden'); }
     function check_admin_referer(string $action): void {
@@ -95,6 +96,30 @@ namespace {
     require_once __DIR__ . '/../includes/Api/TrafficReportNormalizer.php';
     require_once __DIR__ . '/../includes/Admin/SettingsPage.php';
     require_once __DIR__ . '/../includes/Frontend/Shortcodes.php';
+
+    function v2_response(array $body): array {
+        return ['response' => ['code' => 200], 'body' => json_encode($body, JSON_THROW_ON_ERROR)];
+    }
+
+    /** Two synthetic hours with fractional counts, missing values and genuine zeroes. */
+    function v2_segment(int $segment = 123): array {
+        return [
+            'message' => 'ok', 'level' => 'segment', 'segment_id' => $segment,
+            'timezone_data' => 'UTC',
+            'dates' => ['2026-10-19T12:00:00Z', '2026-10-20T12:00:00+00:00'],
+            'data' => [
+                'counts_legacy' => [
+                    'car_A_B' => [10.4, 12], 'car_B_A' => [5.4, 9],
+                    'heavy-vehicle_A_B' => [0, 3], 'heavy-vehicle_B_A' => [0, 4],
+                    'two-wheeler_A_B' => [1, null], 'two-wheeler_B_A' => [4, 8],
+                    'pedestrian_A_B' => [3, 5], 'pedestrian_B_A' => [6, 2],
+                    'night-object_A_B' => [null, 8], 'night-object_B_A' => [null, 9],
+                ],
+                'uptime' => [0.8, 1],
+                'car_v85' => [36.5, 37],
+            ],
+        ];
+    }
 
     function reset_test(): void {
         $GLOBALS['clock'] = 2000000000.0;

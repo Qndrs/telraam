@@ -36,7 +36,7 @@ final class TrafficReportRepository
     }
 
     /**
-     * Get traffic report data from cache or API.
+     * Cache only validated rows and totals, excluding unused v2 speed data.
      *
      * @param string $segment_id Telraam segment ID.
      * @param int    $days Number of days.
@@ -122,6 +122,7 @@ final class TrafficReportRepository
         return self::CACHE_KEY_PREFIX . md5(
             wp_json_encode(
                 [
+                    'api_version' => 2,
                     'generation' => (string) get_option(self::CACHE_GENERATION_OPTION, '1'),
                     'segment_id' => $segment_id,
                     'days' => $days,
