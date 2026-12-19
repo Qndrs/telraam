@@ -8,3 +8,4 @@ pub/ export-ignore
 .github/ export-ignore
 tests/ export-ignore
 TESTING.md export-ignore
+/translations export-ignore

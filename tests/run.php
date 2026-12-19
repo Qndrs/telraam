@@ -321,6 +321,34 @@ $tests['shortcode rejects missing segment without contacting Telraam'] = functio
     same([], $GLOBALS['calls']);
 };
 
+$tests['settings examples are literal, copyable and independent of the settings form'] = function (): void {
+    $GLOBALS['options']['qndrs_telraam_inzicht_options'] = ['api_token' => 'test-token', 'default_segment_id' => '9876543210'];
+    $options = SettingsPage::get_options();
+    ob_start();
+    (new ReflectionMethod(SettingsPage::class, 'render_shortcode_examples'))->invoke(null, $options['default_segment_id']);
+    $html = (string) ob_get_clean();
+    same(5, preg_match_all('~<code[^>]*>([^<]+)</code>~', $html, $matches));
+    same([
+        '[qndrs_telraam_segment]',
+        '[qndrs_telraam_segment days="1" title="Traffic in our street"]',
+        '[qndrs_telraam_segment days="7" view="table" rows="24"]',
+        '[qndrs_telraam_segment id="9876543210" days="7" view="table" rows="all"]',
+        '[qndrs_telraam_segment days="30" title=""]',
+    ], array_map('html_entity_decode', $matches[1]));
+    same(5, substr_count($html, 'type="button"'));
+    same(5, substr_count($html, 'role="status"'));
+    truth(! str_contains($html, 'test-token'));
+    same($options, SettingsPage::get_options());
+    same([], $GLOBALS['calls']);
+};
+$tests['fixed segment example only allows digits in its id'] = function (): void {
+    ob_start();
+    (new ReflectionMethod(SettingsPage::class, 'render_shortcode_examples'))->invoke(null, '12"><script>alert()</script>3');
+    $html = html_entity_decode((string) ob_get_clean());
+    truth(str_contains($html, 'id="123" days="7"'));
+    truth(! str_contains($html, '<script>'));
+};
+
 $failures = 0;
 foreach ($tests as $name => $test) {
     reset_test();

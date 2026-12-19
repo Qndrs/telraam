@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T13:16:09+00:00\n"
-"Project-Id-Version: Qndrs Traffic Display for Telraam 0.4.0\n"
+"POT-Creation-Date: 2026-12-19T13:39:26+00:00\n"
+"Project-Id-Version: Qndrs Traffic Display for Telraam 0.4.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Qndrs/telraam/issues\n"
 "X-Domain: qndrs-traffic-display-for-telraam\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -91,6 +91,43 @@ msgid "Caching protects your Telraam API quota. The Telraam API allows limited r
 msgstr ""
 
 msgid "Save settings"
+msgstr ""
+
+#. translators: Example heading inside a shortcode. Use plain text without quotes or brackets.
+msgid "Traffic in our street"
+msgstr ""
+
+msgid "Totals using the saved settings"
+msgstr ""
+
+msgid "Last 24 hours with a custom title"
+msgstr ""
+
+msgid "Weekly totals and the 24 most recent hourly rows"
+msgstr ""
+
+msgid "All hourly rows for one week on a fixed segment"
+msgstr ""
+
+msgid "Totals for 30 days without a visible title"
+msgstr ""
+
+msgid "Shortcode examples"
+msgstr ""
+
+msgid "Copy an example into a Shortcode block on a page or post. Omit the segment ID to follow the saved default."
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "The shortcode is selected. Use your device’s copy command."
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Choose 1 to 90 days. The row limit only affects the table. The totals always cover the entire period."
 msgstr ""
 
 msgid "You do not have permission to clear the Telraam API token."

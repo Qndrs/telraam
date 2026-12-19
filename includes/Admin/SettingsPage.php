@@ -32,7 +32,7 @@ final class SettingsPage
     {
         add_action('admin_menu', [self::class, 'add_options_page']);
         add_action('admin_init', [self::class, 'register_settings']);
-        add_action('admin_enqueue_scripts', [self::class, 'enqueue_admin_styles']);
+        add_action('admin_enqueue_scripts', [self::class, 'enqueue_admin_assets']);
         add_action('admin_post_qndrs_telraam_inzicht_test_api', [self::class, 'handle_test_api']);
         add_action('admin_post_qndrs_telraam_inzicht_clear_cache', [self::class, 'handle_clear_cache']);
         add_action('admin_post_qndrs_telraam_inzicht_clear_api_token', [self::class, 'handle_clear_api_token']);
@@ -90,9 +90,9 @@ final class SettingsPage
     }
 
     /**
-     * Enqueue admin styles on the plugin settings page.
+     * Load the example copy buttons and styling on this settings page only.
      */
-    public static function enqueue_admin_styles(string $hook_suffix): void
+    public static function enqueue_admin_assets(string $hook_suffix): void
     {
         if ('settings_page_' . self::PAGE_SLUG !== $hook_suffix) {
             return;
@@ -103,6 +103,13 @@ final class SettingsPage
             QNDRS_TELRAAM_INZICHT_PLUGIN_URL . 'assets/css/admin.css',
             [],
             QNDRS_TELRAAM_INZICHT_VERSION
+        );
+        wp_enqueue_script(
+            'qndrs-traffic-display-for-telraam-examples',
+            QNDRS_TELRAAM_INZICHT_PLUGIN_URL . 'assets/js/admin-examples.js',
+            [],
+            QNDRS_TELRAAM_INZICHT_VERSION,
+            true
         );
     }
 
@@ -296,8 +303,73 @@ final class SettingsPage
                 </section>
             </form>
 
+            <?php self::render_shortcode_examples((string) $options['default_segment_id']); ?>
             <?php self::render_action_forms($test_api_form_id, $clear_api_token_form_id, $clear_cache_form_id); ?>
         </div>
+        <?php
+    }
+
+    /**
+     * Render literal examples outside the settings form. Opening this panel
+     * must never run a shortcode or send a request to Telraam.
+     */
+    private static function render_shortcode_examples(string $segment_id): void
+    {
+        $segment_id = preg_replace('/[^0-9]/', '', $segment_id) ?: self::get_default_options()['default_segment_id'];
+        /* translators: Example heading inside a shortcode. Use plain text without quotes or brackets. */
+        $title = __('Traffic in our street', 'qndrs-traffic-display-for-telraam');
+        $title = str_replace(['"', '[', ']'], '', wp_strip_all_tags($title));
+
+        $examples = [
+            [
+                __('Totals using the saved settings', 'qndrs-traffic-display-for-telraam'),
+                '[qndrs_telraam_segment]',
+            ],
+            [
+                __('Last 24 hours with a custom title', 'qndrs-traffic-display-for-telraam'),
+                sprintf('[qndrs_telraam_segment days="1" title="%s"]', $title),
+            ],
+            [
+                __('Weekly totals and the 24 most recent hourly rows', 'qndrs-traffic-display-for-telraam'),
+                '[qndrs_telraam_segment days="7" view="table" rows="24"]',
+            ],
+            [
+                __('All hourly rows for one week on a fixed segment', 'qndrs-traffic-display-for-telraam'),
+                sprintf('[qndrs_telraam_segment id="%s" days="7" view="table" rows="all"]', $segment_id),
+            ],
+            [
+                __('Totals for 30 days without a visible title', 'qndrs-traffic-display-for-telraam'),
+                '[qndrs_telraam_segment days="30" title=""]',
+            ],
+        ];
+
+        ?>
+        <section class="qndrs-telraam-admin__panel qndrs-telraam-admin__examples" aria-labelledby="qndrs-telraam-examples-heading">
+            <div class="qndrs-telraam-admin__panel-header">
+                <h2 id="qndrs-telraam-examples-heading"><?php esc_html_e('Shortcode examples', 'qndrs-traffic-display-for-telraam'); ?></h2>
+                <p><?php esc_html_e('Copy an example into a Shortcode block on a page or post. Omit the segment ID to follow the saved default.', 'qndrs-traffic-display-for-telraam'); ?></p>
+            </div>
+            <ul class="qndrs-telraam-admin__examples-list">
+                <?php foreach ($examples as $index => [$label, $shortcode]) : ?>
+                    <li class="qndrs-telraam-admin__example">
+                        <div>
+                            <strong id="qndrs-telraam-example-<?php echo esc_attr((string) $index); ?>"><?php echo esc_html($label); ?></strong>
+                            <code dir="ltr"><?php echo esc_html($shortcode); ?></code>
+                        </div>
+                        <button
+                            type="button" class="button button-secondary qndrs-telraam-admin__copy" hidden
+                            aria-describedby="qndrs-telraam-example-<?php echo esc_attr((string) $index); ?>"
+                            data-copied="<?php esc_attr_e('Copied', 'qndrs-traffic-display-for-telraam'); ?>"
+                            data-manual="<?php esc_attr_e('The shortcode is selected. Use your device’s copy command.', 'qndrs-traffic-display-for-telraam'); ?>"
+                        ><?php esc_html_e('Copy', 'qndrs-traffic-display-for-telraam'); ?></button>
+                        <span class="qndrs-telraam-admin__copy-status" role="status"></span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+            <div class="qndrs-telraam-admin__panel-footer">
+                <p class="description"><?php esc_html_e('Choose 1 to 90 days. The row limit only affects the table. The totals always cover the entire period.', 'qndrs-traffic-display-for-telraam'); ?></p>
+            </div>
+        </section>
         <?php
     }
 

@@ -47,6 +47,7 @@ namespace {
     function __ (string $text, string $domain = ''): string { return $text; }
     function esc_html__(string $text, string $domain = ''): string { return esc_html($text); }
     function esc_html_e(string $text, string $domain = ''): void { echo esc_html($text); }
+    function esc_attr_e(string $text, string $domain = ''): void { echo esc_attr($text); }
     function esc_html(string $text): string { return htmlspecialchars($text, ENT_QUOTES, 'UTF-8'); }
     function esc_attr(string $text): string { return esc_html($text); }
     function is_wp_error(mixed $value): bool { return $value instanceof WP_Error; }

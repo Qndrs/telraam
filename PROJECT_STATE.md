@@ -2,7 +2,15 @@
 
 Laatste update: 2026-12-19
 
-## Werkversie 0.4.0
+## Werkversie 0.4.1
+
+- De instellingenpagina bevat vijf kopieerbare shortcodevoorbeelden. Het vaste ID komt uit het opgeslagen standaardsegment. De vier overige voorbeelden volgen latere wijzigingen van het standaardsegment.
+- De voorbeelden staan buiten het formulier en vragen geen data op. Zonder klembordtoegang selecteert de knop de code voor handmatig kopiëren. Ook zonder JavaScript blijft de code leesbaar.
+- De Nederlandse testvertaling staat in `translations/qndrs-traffic-display-for-telraam-nl_NL.po`. Alle 77 teksten uit het nieuwe sjabloon zijn vertaald. De bron is gebaseerd op het Nederlandse taalpakket van 0.3.5. Er zijn 17 nieuwe en 24 herziene vertalingen.
+- De installatie-zip bevat 22 bestanden, inclusief het bijgewerkte POT-sjabloon. De Nederlandse PO en MO worden apart getest via de aangepaste locatie van Loco Translate. Publicatie op WordPress.org en verwerking in het officiële taalpakket blijven afzonderlijke stappen.
+- Lokaal slagen 29 regressietests. Alle voorbeelden zijn gekopieerd uit de HTML en met de Nederlandse vertaling uitgevoerd op WordPress 7.1 en 7.2 met gesimuleerde Telraam-antwoorden. Plugin Check op 7.2 geeft dezelfde zes waarschuwingen als bij 0.4.0 en geen fouten.
+
+## Basisversie 0.4.0
 
 De migratie naar de publieke Telraam API v2 staat op `feature/telraam-api-v2`. WordPress.org biedt nog 0.3.5 aan. Houd de release en de merge naar `main` apart van de praktijktest.
 
@@ -12,13 +20,14 @@ De migratie naar de publieke Telraam API v2 staat op `feature/telraam-api-v2`. W
 - Lokaal geslaagd met PHP 8.4.27: 27 regressietests en syntaxcontrole van alle 18 PHP-bestanden. Op WordPress 7.1 en 7.2 met SQLite zijn de shortcode, cache, beheerweergave en rapporten tot 90 dagen gecontroleerd met het officiële segmentvoorbeeld en gesimuleerde HTTP-antwoorden. De upgrade van de distributie van 0.3.5 naar 0.4.0 op 7.2 behield de testinstellingen.
 - Plugin Check 2.2.0 gaf op beide versies geen fouten en zes waarschuwingen. Deze betreffen drie bestaande directe databasebewerkingen voor de gelijktijdigheidscontrole in `Client.php`. Een gecachte waarde is hiervoor ongeschikt omdat het vastleggen van een verzoek in één databasebewerking moet gebeuren.
 - De distributie bevat 20 bestanden. De readme van de publieke 0.3.5-zip vermeldt inmiddels WordPress 7.2, terwijl de Git-tag van 0.3.5 nog 7.1 vermeldt. De overige 19 bestanden komen overeen.
-## Praktijktest van 19 december 2026
+
+## Praktijktest van 0.4.0 op 19 december 2026
 
 - De code van `9e52d72` is geïnstalleerd op de WordPress 7.2-testsite. De 20 bestanden in de installatie-zip zijn vergeleken met de Git-bestanden. [GitHub Actions](https://github.com/Qndrs/telraam/actions/runs/50492356270) slaagde met PHP 8.3 en 8.4 en met WordPress 6.5 en MySQL 8.0.
 - De tokenstatus, het segment, de standaardperiode en de cacheduur bleven gelijk. De v2-verbindingstest gaf 23 uurregels. Alle vijf bestaande weergaven bleven werken. Van de 50 zichtbare, overeenkomstige UTC-uren in v1 en v2 waren alle vijf tellingen en de getoonde uptime gelijk.
 - De live rapporten van 15, 60 en 90 dagen hadden respectievelijk 359, 1.437 en 2.157 unieke uren. Voor alle drie kwamen de vijf totalen overeen met de som van de weergegeven uurregels. Alle gedeelde uurregels van de kortere rapporten kwamen overeen met het rapport van 90 dagen.
 - Er waren geen onderbrekingen op de zes overgangen tussen de zeven deelverzoeken van het langste rapport. Twee uren ontbraken binnen de reeks, op 24 oktober 2026 om 23.00 UTC en 25 oktober 2026 om 01.00 UTC. Deze ontbraken ook in het rapport van 60 dagen met andere grenzen. De oorzaak is niet vastgesteld. De plugin vult ontbrekende uren niet met nullen.
-- Plugin Check op de testsite bevestigde de zes bovenstaande waarschuwingen en gaf geen fouten. De nieuwe Engelstalige beheerstrings moeten bij vrijgave nog worden vertaald.
+- Plugin Check op de testsite bevestigde de zes bovenstaande waarschuwingen en gaf geen fouten. De nieuwe beheerstrings van 0.4.0 zijn opgenomen in de Nederlandse testvertaling van 0.4.1.
 - Geen merge naar `main` en geen publicatie op WordPress.org. Publicatie volgt alleen na afzonderlijk besluit.
 
 ## Verbeteringen uit de basiscommit na 0.3.5
@@ -33,7 +42,7 @@ De migratie naar de publieke Telraam API v2 staat op `feature/telraam-api-v2`. W
 - Remote: `https://github.com/Qndrs/telraam.git`
 - Werkbranch: `feature/telraam-api-v2` vanaf `94c71e2` op `main`
 - Releasebron: `c5fc0d283f402ac06d1ebfe3f5e033a36e683288 Release version 0.3.5`; Git-tag `v0.3.5`
-- Huidige werkversie: `0.4.0` (testversie)
+- Huidige werkversie: `0.4.1` (testversie)
 - De werkboom bevat twee ongetrackte mappen: `includes/Api/smb/` en `includes/Api/streams/`. Deze zijn lokaal aangemaakt op 27 juli 2026, na de release-ZIP van 25 juli 2026, en zitten niet in die ZIP. Herkomst en beoogd gebruik zijn niet vastgesteld; niet committen, verwijderen of in een nieuwe distributie opnemen voordat dit is beoordeeld.
 - Tijdens de preflight voor `0.3.5` bleken oude PSR-log-testbestanden en Bootstrap-assets per ongeluk onder `.git/refs/Test` en `.git/objects/80` te staan. De vijf vervuilde bronpaden zijn zonder verwijdering verplaatst naar `D:\_qndrs\Telraam-plugin\git-recovery-quarantine-20260826`; daarna is `git fsck --full --no-reflogs` zonder fouten afgerond en werkt Git-refverwerking weer normaal.
 

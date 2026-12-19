@@ -4,7 +4,7 @@ Tags: traffic, statistics, mobility, shortcode, data
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,8 @@ Customize or visually hide the plugin heading:
 `[qndrs_telraam_segment title=""]`
 
 The plugin requires a Telraam API token. You can configure the token and default segment settings in Settings > Qndrs Traffic Display for Telraam.
+
+The settings page includes five examples you can copy into a Shortcode block. The example with an explicit ID uses your saved segment when you copy it. Examples without an ID follow future changes to the default segment.
 
 The settings page includes an API connection test. The test uses the saved token and default segment ID, but never displays the token.
 
@@ -121,6 +123,11 @@ Not yet. This is planned for a later version.
 Yes. The plugin uses the `qndrs-traffic-display-for-telraam` text domain and is prepared for WordPress.org language packs.
 
 == Changelog ==
+
+= 0.4.1 =
+
+* Add five copyable shortcode examples to the settings page, including a fixed segment and a custom title.
+* Explain how the table row limit affects the display and refresh the translation template.
 
 = 0.4.0 =
 

@@ -42,3 +42,20 @@ Voor publicatie blijven Plugin Check en een handmatige smoke-test van instelling
 6. Controleer ook een overzicht van 90 dagen. De eerste weergave vraagt zeven deelperioden op. Controleer na afloop dat de bestaande pagina's en de instellingen intact zijn.
 
 Bij problemen kan de vorige distributie van WordPress.org worden teruggezet. De optie voor het ingestelde token en de shortcode blijven gelijk. Gebruik deze terugval alleen zolang de v1-API beschikbaar is.
+
+## Shortcodevoorbeelden en Nederlandse vertaling
+
+De regressietests controleren de vijf letterlijke shortcodes, de knoptypen, het vaste segment-ID en het uitblijven van API-aanvragen bij het tonen van de voorbeelden. Controleer bij wijzigingen ook het script en de vertaling met Node.js en GNU gettext.
+
+```sh
+node --check assets/js/admin-examples.js
+msgcmp translations/qndrs-traffic-display-for-telraam-nl_NL.po languages/qndrs-traffic-display-for-telraam.pot
+msgfmt --check --statistics -o /dev/null translations/qndrs-traffic-display-for-telraam-nl_NL.po
+```
+
+Gebruik op de testsite de aangepaste locatie van Loco Translate voor het Nederlandse PO-bestand. Laat de systeemvertaling staan. Het pluginpakket bevat alleen het POT-sjabloon.
+
+1. Open de instellingen in het Nederlands. Controleer de opgeslagen waarden en de melding na de API-test.
+2. Kopieer elk voorbeeld. Controleer of aanhalingstekens behouden blijven en of er geen instellingen worden opgeslagen. Bij geweigerde klembordtoegang moet de code geselecteerd zijn en een kopieerinstructie verschijnen.
+3. Plak de voorbeelden als losse shortcodeblokken in een lokale testpagina. Controleer de standaardwaarden, de eigen titel, de twee tabellen en de verborgen titel. De rijlimiet heeft geen invloed op de totalen.
+4. Controleer op een lokale installatie dat na een wijziging van het standaardsegment alleen het geplakte voorbeeld met een expliciet ID hetzelfde segment blijft gebruiken.
