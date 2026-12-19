@@ -65,7 +65,7 @@ De overstap naar de publieke Telraam API v2 is getest als 0.4.0 en opgenomen in 
 - Lokale repo: `D:\_qndrs\Telraam-plugin\telraam`
 - Remote: `https://github.com/Qndrs/telraam.git`
 - Releasebron voor `0.4.1` is `9b06e0193b64343b825bb2657b61f34b34a5b395` uit `feature/telraam-api-v2`. Git-tag [`v0.4.1`](https://github.com/Qndrs/telraam/tree/v0.4.1) wijst naar deze commit. De publicatiestatus staat in een afzonderlijke documentatiecommit op `main`.
-- De werkboom bevat twee ongetrackte mappen: `includes/Api/smb/` en `includes/Api/streams/`. Deze zijn lokaal aangemaakt op 27 juli 2026, na de release-ZIP van 25 juli 2026, en zitten niet in die ZIP. Herkomst en beoogd gebruik zijn niet vastgesteld; niet committen, verwijderen of in een nieuwe distributie opnemen voordat dit is beoordeeld.
+- Op 19 december 2026 zijn de lokale mappen `includes/Api/smb/` en `includes/Api/streams/` verwijderd. De 31 bestanden kwamen exact overeen met bestanden uit Icewind SMB v3.3.1 en Streams v0.7.3. De plugin gebruikte deze bibliotheken niet. Na verwijdering bleven de vier door Git bijgehouden API-bestanden ongewijzigd en slaagden alle 29 regressietests.
 - Tijdens de preflight voor `0.3.5` bleken oude PSR-log-testbestanden en Bootstrap-assets per ongeluk onder `.git/refs/Test` en `.git/objects/80` te staan. De vijf vervuilde bronpaden zijn zonder verwijdering verplaatst naar `D:\_qndrs\Telraam-plugin\git-recovery-quarantine-20260826`; daarna is `git fsck --full --no-reflogs` zonder fouten afgerond en werkt Git-refverwerking weer normaal.
 
 ## Projectadministratie
