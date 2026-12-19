@@ -539,8 +539,8 @@ final class SettingsPage
                 '<div class="notice notice-success is-dismissible"><p>%s</p></div>',
                 esc_html(
                     sprintf(
-                        /* translators: %d: number of normalized traffic rows returned by the API test. */
-                        __('The Telraam API v2 connection works. The test returned %d hourly rows.', 'qndrs-traffic-display-for-telraam'),
+                        /* translators: %d: total number of hourly measurements in the test report. Each row represents one hour. */
+                        __('The Telraam API v2 connection works. Total number of hourly measurements received: %d.', 'qndrs-traffic-display-for-telraam'),
                         absint($result['rows'] ?? 0)
                     )
                 )

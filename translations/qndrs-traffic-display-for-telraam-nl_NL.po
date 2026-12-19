@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Qndrs Traffic Display for Telraam 0.4.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Qndrs/telraam/issues\n"
-"POT-Creation-Date: 2026-12-19T13:39:26+00:00\n"
-"PO-Revision-Date: 2026-12-19 13:42+0000\n"
+"POT-Creation-Date: 2026-12-19T19:59:13+00:00\n"
+"PO-Revision-Date: 2026-12-19 20:06+0000\n"
 "Last-Translator: Qndrs\n"
 "Language-Team: Nederlands\n"
 "Language: nl_NL\n"
@@ -79,7 +79,7 @@ msgid "days"
 msgstr "dagen"
 
 msgid "Choose 1 to 90 days. The plugin requests up to 14 days at a time from Telraam API v2."
-msgstr "Kies 1 tot 90 dagen. De plugin vraagt bij de Telraam-API v2 maximaal 14 dagen per keer op."
+msgstr "Kies een periode van 1 tot 90 dagen. De plugin vraagt per keer gegevens over maximaal 14 dagen op via de Telraam API v2."
 
 msgid "Cache duration"
 msgstr "Cacheduur"
@@ -106,13 +106,13 @@ msgid "Totals using the saved settings"
 msgstr "Totalen met de opgeslagen instellingen"
 
 msgid "Last 24 hours with a custom title"
-msgstr "Afgelopen 24 uur met een eigen titel"
+msgstr "Afgelopen 24 uur met een aangepaste titel"
 
 msgid "Weekly totals and the 24 most recent hourly rows"
-msgstr "Weektotalen en een tabel met de laatste 24 uurmetingen"
+msgstr "Wekelijkse totalen en de 24 meest recente uurregels"
 
 msgid "All hourly rows for one week on a fixed segment"
-msgstr "Alle uurmetingen van de afgelopen week voor een vast segment"
+msgstr "Alle uurregels voor één week binnen een vast segment"
 
 msgid "Totals for 30 days without a visible title"
 msgstr "Totalen over 30 dagen zonder zichtbare titel"
@@ -123,16 +123,13 @@ msgstr "Voorbeelden van shortcodes"
 msgid ""
 "Copy an example into a Shortcode block on a page or post. Omit the segment ID to follow the saved "
 "default."
-msgstr ""
-"Plak een voorbeeld in een shortcodeblok op een pagina of in een bericht. Laat je het segment-ID "
-"weg, dan volgt de shortcode het ingestelde standaardsegment."
+msgstr "Kopieer een voorbeeld naar een shortcode-blok op een pagina of in een bericht. Laat het segment-ID weg om de opgeslagen standaardinstelling te gebruiken."
 
 msgid "Copied"
 msgstr "Gekopieerd"
 
 msgid "The shortcode is selected. Use your device’s copy command."
-msgstr ""
-"De shortcode is geselecteerd. Kopieer de selectie met Ctrl+C, ⌘+C of via het menu van je apparaat."
+msgstr "De shortcode is geselecteerd. Gebruik de kopieerfunctie van je apparaat."
 
 msgid "Copy"
 msgstr "Kopiëren"
@@ -140,9 +137,7 @@ msgstr "Kopiëren"
 msgid ""
 "Choose 1 to 90 days. The row limit only affects the table. The totals always cover the entire "
 "period."
-msgstr ""
-"Kies met days een periode van 1 tot 90 dagen. Met rows bepaal je hoeveel rijen de tabel toont. De "
-"totalen gelden altijd voor de hele periode."
+msgstr "Kies 1 tot 90 dagen. De limiet voor het aantal rijen geldt alleen voor de tabel. De totalen hebben altijd betrekking op de hele periode."
 
 msgid "You do not have permission to clear the Telraam API token."
 msgstr "Je hebt geen toestemming om het API-token van Telraam te wissen."
@@ -153,10 +148,10 @@ msgstr "Je hebt geen toestemming om de verbinding met de Telraam-API te testen."
 msgid "You do not have permission to clear the Telraam cache."
 msgstr "Je hebt geen toestemming om de cache van Telraam te wissen."
 
-#. translators: %d: number of normalized traffic rows returned by the API test.
+#. translators: %d: total number of hourly measurements in the test report. Each row represents one hour.
 #, php-format
-msgid "The Telraam API v2 connection works. The test returned %d hourly rows."
-msgstr "De verbinding met de Telraam-API v2 werkt. De test leverde gegevens op voor %d uur."
+msgid "The Telraam API v2 connection works. Total number of hourly measurements received: %d."
+msgstr "De verbinding met de Telraam-API v2 werkt. Aantal ontvangen uurmetingen: %d."
 
 #. translators: %s: public-safe API error message.
 #, php-format
@@ -185,7 +180,7 @@ msgid "The Telraam API token is missing."
 msgstr "Het API-token van Telraam ontbreekt."
 
 msgid "Provide a valid Telraam segment ID."
-msgstr "Vul een geldig segment-ID van Telraam in."
+msgstr "Geef een geldige Telraam segment-ID op."
 
 msgid "The Telraam API request failed."
 msgstr "Het verzoek aan de Telraam-API is mislukt."
@@ -199,10 +194,10 @@ msgid "The Telraam API returned invalid JSON."
 msgstr "De Telraam-API gaf ongeldige JSON terug."
 
 msgid "The Telraam API is busy. Please try again shortly."
-msgstr "De Telraam-API is bezet. Probeer het over enkele ogenblikken opnieuw."
+msgstr "De Telraam API is momenteel bezet. Probeer het zo opnieuw."
 
 msgid "The Telraam API returned an unexpected traffic report. Please try again later."
-msgstr "De Telraam-API gaf een onverwacht verkeersrapport terug. Probeer het later opnieuw."
+msgstr "De Telraam API heeft een onverwacht verkeersrapport teruggestuurd. Probeer het later nog eens."
 
 msgid "Traffic data"
 msgstr "Verkeersdata"

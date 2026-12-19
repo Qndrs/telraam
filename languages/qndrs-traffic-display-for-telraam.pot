@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T13:39:26+00:00\n"
+"POT-Creation-Date: 2026-12-19T19:59:13+00:00\n"
 "Project-Id-Version: Qndrs Traffic Display for Telraam 0.4.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Qndrs/telraam/issues\n"
 "X-Domain: qndrs-traffic-display-for-telraam\n"
@@ -139,9 +139,9 @@ msgstr ""
 msgid "You do not have permission to clear the Telraam cache."
 msgstr ""
 
-#. translators: %d: number of normalized traffic rows returned by the API test.
+#. translators: %d: total number of hourly measurements in the test report. Each row represents one hour.
 #, php-format
-msgid "The Telraam API v2 connection works. The test returned %d hourly rows."
+msgid "The Telraam API v2 connection works. Total number of hourly measurements received: %d."
 msgstr ""
 
 #. translators: %s: public-safe API error message.

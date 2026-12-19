@@ -10,14 +10,29 @@ Laatste update: 2026-12-19
 - De [pluginpagina](https://wordpress.org/plugins/qndrs-traffic-display-for-telraam/) en de WordPress.org-API tonen versie 0.4.1, de nieuwe changelog en compatibiliteit tot WordPress 7.2. De [publieke zip](https://downloads.wordpress.org/plugin/qndrs-traffic-display-for-telraam.0.4.1.zip) heeft SHA-256 `e7fdd0e69c625da78a28be04d5a43c84b595d19798477fdb5b77dc218f2378f5`. Na uitpakken zijn alle 22 paden en SHA-256-waarden gelijk aan de goedgekeurde versie.
 - [GitHub Actions](https://github.com/Qndrs/telraam/actions/runs/50494610232) slaagde met PHP 8.3 en 8.4 en de MySQL-integratietest. Bij de releasecontrole slaagden alle 29 regressietests, de PHP-syntaxcontrole en de JavaScript-syntaxcontrole.
 - Op WordPress 7.2 werkten alle vijf kopieerknoppen en de v2-verbinding. De rechtstreekse upgrade van 0.3.5 naar 0.4.1 behield alle vier testinstellingen. Plugin Check gaf geen fouten en zes bekende waarschuwingen voor drie databasebewerkingen in `Client.php`.
+- Direct na publicatie stond GitHub `main` op [`e60542c`](https://github.com/Qndrs/telraam/commit/e60542c81131e44d70a2d778a0df6986fef0d71a). Die commit voegde alleen de releasecontrole toe aan `PROJECT_STATE.md`. De geannoteerde tag [`v0.4.1`](https://github.com/Qndrs/telraam/tree/v0.4.1) wijst naar `9b06e01`. [GitHub Actions op main](https://github.com/Qndrs/telraam/actions/runs/50498275812) is geslaagd.
 
 ### Voorbeelden en Nederlandse vertaling
 
 - De instellingenpagina bevat vijf kopieerbare shortcodevoorbeelden. Het vaste ID komt uit het opgeslagen standaardsegment. De vier overige voorbeelden volgen latere wijzigingen van het standaardsegment.
 - De voorbeelden staan buiten het formulier en vragen geen data op. Zonder klembordtoegang selecteert de knop de code voor handmatig kopiëren. Ook zonder JavaScript blijft de code leesbaar.
 - De Nederlandse testvertaling staat in `translations/qndrs-traffic-display-for-telraam-nl_NL.po`. Alle 77 teksten uit het nieuwe sjabloon zijn vertaald. De bron is gebaseerd op het Nederlandse taalpakket van 0.3.5. Er zijn 17 nieuwe en 24 herziene vertalingen.
-- De distributie bevat het POT-sjabloon. De Nederlandse PO en MO zijn afzonderlijk getest. Op WordPress 7.1 en 7.2 werkten alle vijf voorbeelden met Nederlandse vertaling en gesimuleerde API-antwoorden.
-- Bij publicatie leverde de [vertaal-API](https://api.wordpress.org/translations/plugins/1.0/?slug=qndrs-traffic-display-for-telraam&version=0.4.1) voor Nederlands nog het pakket van 0.3.5. Controleer als volgende stap de [Nederlandse vertalingen](https://translate.wordpress.org/locale/nl/default/wp-plugins/qndrs-traffic-display-for-telraam/) en het officiële taalpakket voor 0.4.1.
+- De distributie bevat het POT-sjabloon. De Nederlandse PO en MO zijn afzonderlijk getest via Loco Translate en vallen buiten de plugin-zip. Op WordPress 7.1 en 7.2 werkten alle vijf voorbeelden met Nederlandse vertaling en gesimuleerde API-antwoorden.
+
+### Nederlandse Stable-vertaling van 0.4.1
+
+- Het [Nederlandse taalpakket](https://downloads.wordpress.org/translation/plugin/qndrs-traffic-display-for-telraam/0.4.1/nl_NL.zip) bevat voor alle 17 nieuwe teksten dezelfde vertalingen als [Stable](https://translate.wordpress.org/projects/wp-plugins/qndrs-traffic-display-for-telraam/stable/nl/default/). De redactie nam zeven voorstellen ongewijzigd over en paste er negen aan. Voor de [API-verbindingstest](https://translate.wordpress.org/projects/wp-plugins/qndrs-traffic-display-for-telraam/stable/33552873/nl/default/) bleef de eerder goedgekeurde vertaling met ‘rijen per uur’ staan. Het ingediende voorstel is afgewezen.
+- De automatische controle voor 0.4.1 is gepauzeerd. Het taalpakket is gecontroleerd en de beoordeling van alle voorstellen is afgerond.
+
+## Wijzigingen op main na 0.4.1
+
+Deze wijzigingen zijn nog niet gepubliceerd op WordPress.org. Versie 0.4.1 en de bijbehorende tag blijven ongewijzigd.
+
+- De Nederlandse PO bevat de negen aanpassingen van de vertaalredactie. Daarmee komen 16 van de 17 besproken vertalingen overeen met het officiële taalpakket.
+- De Engelse melding van de API-verbindingstest en de vertalersopmerking verduidelijken dat `%d` het totale aantal uurmetingen in het rapport is. Elke rij vertegenwoordigt één uur. De telling zelf is ongewijzigd.
+- Het POT-bestand en de Nederlandse PO gebruiken de nieuwe brontekst. De eigen vertaling blijft ‘De verbinding met de Telraam-API v2 werkt. Aantal ontvangen uurmetingen: %d.’
+- Alle 29 regressietests en de syntaxcontrole van de 19 bijgehouden PHP-bestanden zijn geslaagd. De 77 vertaalsleutels en placeholders komen overeen. De melding is gecontroleerd met 0, 1 en 24 metingen.
+- Controleer bij de volgende release de gewijzigde brontekst in Nederlandse Stable en dien de eigen vertaling zo nodig opnieuw in.
 
 ## Basisversie 0.4.0
 
